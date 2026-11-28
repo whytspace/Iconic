@@ -24,6 +24,7 @@ ignore:
   - CONTRIBUTING.md
   - docs
   - README.md
+  - README.de.md
   - scripts
   - spec
   - stylua.toml

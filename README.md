@@ -4,6 +4,8 @@
 
 # Iconic
 
+**English** · [Deutsch](README.de.md)
+
 **A searchable icon picker for World of Warcraft: WoW Forever, retail and Classic.**
 
 Imagine you've just put together a new equipment set or written the perfect macro. But now it needs an icon. After scrolling through WoW's 33,000 icons looking for the right one, you just give up.
