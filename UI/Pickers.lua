@@ -61,6 +61,30 @@ function TemplateAdapter.GetTextures(popup)
   return textures, extras
 end
 
+-- Every icon of the macro picker in its order, and the spellbook icons among them, built into Iconic's own tables:
+-- a shared IconDataProvider would keep Iconic's taint in the icon list every picker and Edit Mode read.
+function Pickers.AllTextures()
+  local textures, extras, extraMap = { "INTERFACE\\ICONS\\INV_MISC_QUESTIONMARK" }, {}, {}
+  local filler = CreateFromMixins(IconDataProviderMixin)
+  filler:FillOutExtraIconsMapWithSpells(extraMap)
+  filler:FillOutExtraIconsMapWithTalents(extraMap)
+  for texture in pairs(extraMap) do
+    extras[#extras + 1] = texture
+    textures[#textures + 1] = texture
+  end
+  local spells, items = {}, {}
+  GetLooseMacroIcons(spells)
+  GetLooseMacroItemIcons(items)
+  GetMacroIcons(spells)
+  GetMacroItemIcons(items)
+  for _, list in ipairs({ spells, items }) do
+    for _, texture in ipairs(list) do
+      textures[#textures + 1] = tonumber(texture) or ("INTERFACE\\ICONS\\" .. texture)
+    end
+  end
+  return textures, extras
+end
+
 function TemplateAdapter.GetIcon(popup)
   return popup.BorderBox.SelectedIconArea.SelectedIconButton:GetIconTexture()
 end

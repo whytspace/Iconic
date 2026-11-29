@@ -1,6 +1,6 @@
 local ADDON_NAME, ns = ...
 
-local Pickers, TemplateAdapter = ns.Pickers, ns.Pickers.TemplateAdapter
+local Pickers = ns.Pickers
 
 -- The icon picker of DetailsFramework, the library behind Details!, Plater and World Quest Tracker. A click picks
 -- an icon at once; there is no selected icon or Okay button.
@@ -49,10 +49,7 @@ local overrides = {
   end,
   -- The macro picker's icons, which DetailsFramework shows too.
   GetTextures = function()
-    local provider = CreateAndInitFromMixin(IconDataProviderMixin, IconDataProviderExtraType.Spellbook)
-    local textures, extras = TemplateAdapter.GetTextures({ iconDataProvider = provider })
-    provider:Release()
-    return textures, extras
+    return Pickers.AllTextures()
   end,
   GetIcon = function(popup)
     return picked[popup]

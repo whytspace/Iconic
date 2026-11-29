@@ -101,3 +101,61 @@ describe("Picker integrations", function()
     assert.are.same({ shared }, Pickers.Integrations())
   end)
 end)
+
+describe("Pickers.AllTextures", function()
+  -- Loads UI/Pickers.lua against fake icon APIs; a shared IconDataProvider must never be created.
+  local function load()
+    local env = setmetatable({
+      CreateFrame = function()
+        return { SetScript = function() end, RegisterEvent = function() end }
+      end,
+      CreateAndInitFromMixin = function()
+        error("creates a shared IconDataProvider")
+      end,
+      CreateFromMixins = function(mixin)
+        return setmetatable({}, { __index = mixin })
+      end,
+      IconDataProviderMixin = {
+        FillOutExtraIconsMapWithSpells = function(_, map)
+          map[111] = true
+        end,
+        FillOutExtraIconsMapWithTalents = function() end,
+      },
+      GetLooseMacroIcons = function(list)
+        list[#list + 1] = 222
+      end,
+      GetMacroIcons = function(list)
+        list[#list + 1] = "Spell_Nature_Heal"
+      end,
+      GetLooseMacroItemIcons = function() end,
+      GetMacroItemIcons = function(list)
+        list[#list + 1] = 333
+      end,
+    }, { __index = _G })
+    local ns = { L = {} }
+    local chunk = assert(loadfile(addon.root .. "/UI/Pickers.lua"))
+    setfenv(chunk, env)
+    chunk("Iconic", ns)
+    return ns.Pickers
+  end
+
+  it("lists the macro picker's icons in its order, with the spellbook icons as extras", function()
+    local textures, extras = load().AllTextures()
+    assert.are.same(
+      { "INTERFACE\\ICONS\\INV_MISC_QUESTIONMARK", 111, 222, "INTERFACE\\ICONS\\Spell_Nature_Heal", 333 },
+      textures
+    )
+    assert.are.same({ 111 }, extras)
+  end)
+
+  -- Its icon list is shared by every picker; built by Iconic, it taints Edit Mode.
+  it("is the only way the add-on gets all icons", function()
+    for _, file in ipairs(addon.tocFiles(true)) do
+      local source = io.open(addon.root .. "/" .. file):read("*a")
+      assert.is_nil(
+        source:find("CreateAndInitFromMixin(IconDataProviderMixin", 1, true),
+        file .. " creates an IconDataProvider"
+      )
+    end
+  end)
+end)

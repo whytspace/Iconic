@@ -10,20 +10,6 @@ local LOGO_SIZE = 50
 local SEARCH_LEFT = 56
 ns.Browser = Browser
 
--- Every icon Blizzard offers in its pickers, spellbook icons first; also returns those extra icons.
-local function allTextures()
-  local provider = CreateAndInitFromMixin(IconDataProviderMixin, IconDataProviderExtraType.Spellbook)
-  local textures, extras = {}, {}
-  for i = 1, provider:GetNumIcons() do
-    textures[i] = provider:GetIconByIndex(i)
-  end
-  for i, texture in ipairs(provider.extraIcons or {}) do
-    extras[i] = texture
-  end
-  provider:Release()
-  return textures, extras
-end
-
 function Browser:Create()
   local frame = CreateFrame("Frame", "IconicBrowserFrame", UIParent, "ButtonFrameTemplate")
   -- The logo, smaller than the portrait circle, on black.
@@ -176,7 +162,7 @@ function Browser:Open(opts)
   self.choose:SetShown(opts.onChoose ~= nil)
   self.frame:SetTitle(opts.title or L["Iconic"])
   self.frame:Show()
-  local textures, extras = allTextures()
+  local textures, extras = ns.Pickers.AllTextures()
   self.view:SetTextures(textures, extras)
   self:SetSelected(opts.icon)
   self.view:ScrollToSelected()

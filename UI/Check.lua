@@ -15,12 +15,17 @@ local REQUIRED = {
   "C_Item.GetItemIconByID",
   "C_Spell.GetSpellTexture",
   "C_Timer.After",
-  "CreateAndInitFromMixin",
   "CreateAtlasMarkup",
+  "CreateFromMixins",
   "CreateScrollBoxListLinearView",
   "GetClassAtlas",
   "GetFileIDFromPath",
-  "IconDataProviderMixin",
+  "GetLooseMacroIcons",
+  "GetLooseMacroItemIcons",
+  "GetMacroIcons",
+  "GetMacroItemIcons",
+  "IconDataProviderMixin.FillOutExtraIconsMapWithSpells",
+  "IconDataProviderMixin.FillOutExtraIconsMapWithTalents",
   "MinimalSliderWithSteppersMixin",
   "ScrollUtil.InitScrollBoxListWithScrollBar",
   "Settings.CreateCheckbox",
@@ -211,6 +216,27 @@ local function viewFilled(view)
   return #view.rows > 0 and next(view.visibleRows or {}) ~= nil, #view.rows .. " icons"
 end
 
+-- Whether two icon lists hold the same icons as often; the spellbook icons come in no fixed order.
+local function sameIcons(expected, actual)
+  local counts = {}
+  for _, texture in ipairs(expected) do
+    counts[texture] = (counts[texture] or 0) + 1
+  end
+  local extra = 0
+  for _, texture in ipairs(actual) do
+    if (counts[texture] or 0) > 0 then
+      counts[texture] = counts[texture] - 1
+    else
+      extra = extra + 1
+    end
+  end
+  local missing = 0
+  for _, count in pairs(counts) do
+    missing = missing + count
+  end
+  return missing == 0 and extra == 0, ("%d icons, %d missing, %d extra"):format(#expected, missing, extra)
+end
+
 -- Opens the macro picker and the browser, then reports once their grids have filled.
 function Check:Windows(done)
   local tour = ns.ScreenshotTour
@@ -224,6 +250,12 @@ function Check:Windows(done)
       local state = ns.Pickers.attached[MacroPopupFrame]
       local ok, detail = viewFilled(state and state.view)
       return ok and not MacroPopupFrame.IconSelector:IsShown(), detail
+    end)
+    self:Run("browser lists the macro picker's icons", function()
+      if not opened then
+        return false, "could not open"
+      end
+      return sameIcons(ns.Pickers.TemplateAdapter.GetTextures(MacroPopupFrame), ns.Pickers.AllTextures())
     end)
     pcall(tour.CloseMacroPicker)
     self:Run("browser opens", function()
