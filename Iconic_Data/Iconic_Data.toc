@@ -2,7 +2,7 @@
 ## Title: Iconic Data
 ## Notes: Icon names and categories for Iconic, loaded when an icon picker opens.
 ## Author: whytspace
-## Version: 4
+## Version: 5
 ## IconTexture: Interface\AddOns\Iconic\Assets\logo
 ## LoadOnDemand: 1
 ## Dependencies: Iconic
