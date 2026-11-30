@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **[Change]** Iconic is listed under "User Interface" in the game's AddOn List.
+
 ## v5 - 2026-11-29
 
 - **[Fix]** Opening the `/iconic` window or the icon picker of Details!, Plater or World Quest Tracker no longer causes Lua errors about secret values in Blizzard's party frames, raid frames and damage meter. ([#18](https://github.com/whytspace/Iconic/issues/18))
