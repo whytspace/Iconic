@@ -32,6 +32,9 @@ body:
       options:
         - Retail
         - WoW Forever
+        - Classic Era
+        - TBC Anniversary
+        - MoP Classic
     validations:
       required: true
   - type: input
