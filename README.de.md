@@ -14,8 +14,6 @@ Dabei hast du das Icon doch längst im Kopf. Warum kannst du nicht einfach nach 
 
 Genau dafür gibt es **Iconic**. Es erweitert die Icon-Auswahl um Suche, Filter und Kategorien, damit du schnell genau das Icon findest, das du suchst.
 
-> ⚠️ **Frühe Version:** Fehler bitte auf [GitHub](https://github.com/whytspace/Iconic/issues) melden.
-
 *Mein neues Pala-Tank-Outfit ist endlich fertig. Jetzt fehlt nur noch ein Icon … irgendwas Lilanes.*<br>
 *Vielleicht ein Schild?*<br>
 *Mit etwas Gold. Aber nur ein bisschen.*
@@ -70,6 +68,10 @@ Du entwickelst selbst Add-ons? Dann bau gern Iconic ein: `Iconic.OpenPicker(onCh
 1. Öffne das Makrofenster (`/macro`) und leg ein Makro an oder bearbeite eins. Statt der üblichen Icon-Liste erscheint Iconic.
 2. Tipp einfach ins Suchfeld oder wähl Filter in der Leiste oben.
 3. Mit `/iconic` stöberst du durch die Icons, ohne etwas zu ändern. `/iconic settings` öffnet die Einstellungen.
+
+## Feedback
+
+Fehler gefunden oder eine Idee für eine neue Funktion? Schreib's uns auf [GitHub](https://github.com/whytspace/Iconic/issues).
 
 ## Lizenz
 

@@ -14,8 +14,6 @@ Why is it so hard to find the icon you have in mind? Why can't you just search f
 
 This is where **Iconic** comes in. It adds a search box, filters and categories to the icon picker, so you find exactly the icon you want.
 
-> ⚠️ **Early version:** please report bugs on [GitHub](https://github.com/whytspace/Iconic/issues).
-
 *My new "Avenger Tank" outfit is finally ready. Now it needs an icon… something purple.*<br>
 *A shield, maybe?*<br>
 *With a hint of gold. Just a hint.*
@@ -70,6 +68,10 @@ Add-on authors are encouraged to add Iconic support to their add-ons: `Iconic.Op
 1. Open the macro window (`/macro`) and create or edit a macro. Iconic replaces the icon grid.
 2. Type in the search box, or pick filters from the toolbar.
 3. Type `/iconic` to browse icons without changing anything, and `/iconic settings` for the options.
+
+## Feedback
+
+Found a bug or have an idea for a new feature? Let us know on [GitHub](https://github.com/whytspace/Iconic/issues).
 
 ## License
 
