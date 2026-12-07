@@ -35,7 +35,7 @@ Use the AddOns folder of the WoW Forever and Classic clients the same way. The G
 
 ## Icon data
 
-`scripts/build_data.py` downloads DB2 tables from [wago.tools](https://wago.tools/db2) and writes one data file per client: `Forever.lua`, `Retail.lua`, `ClassicEra.lua`, `Anniversary.lua` and `Classic.lua` (MoP Classic) in `Iconic_Data/`, each loaded by its game type in `Iconic_Data.toc` (`camelot`, `standard`, `vanilla`, `tbc`, `mists`). Tables of systems a client doesn't have yet, such as mounts in Classic Era, count as empty (`OPTIONAL_TABLES`). It keeps every `Interface\Icons` file, plus item and spell icons the client has no file name for (`unnamed_icon_ids` in `scripts/common.py`; the pickers list those by file ID, except housing decor). Blizzard's pickers list only the files named like `PICKER_NAME` and the unnamed ones, but the game accepts any icon. A file showing the same picture as a listed icon, or as one with a lower file ID, is left out (`without_duplicates`, from the picture hashes `build_colors.py` writes to `.cache/icon_pictures.json`). Icons the game would show as a missing texture are left out: per client, only those its install can read are kept (not encrypted, unreleased or missing from its files), which `extract_icons.py` lists in `.cache/readable_icons.json`. The game can't tell them apart: `SetTexture` returns true for them too. Every picker shows all data icons after its own list (`Catalog.AllRows`). Rerun it after a game patch and commit the result:
+`scripts/build_data.py` downloads DB2 tables from [wago.tools](https://wago.tools/db2) and writes one data file per client: `Forever.lua`, `Retail.lua`, `ClassicEra.lua`, `Anniversary.lua` and `Classic.lua` (MoP Classic) in `Iconic_Data/`, each loaded by its game type in `Iconic_Data.toc` (`camelot`, `standard`, `vanilla`, `tbc`, `mists`). Rerun it after a game patch and commit the result:
 
 ```sh
 devc python3 scripts/build_data.py            # every client, cached downloads
@@ -43,9 +43,26 @@ devc python3 scripts/build_data.py --refresh  # fetch fresh tables
 devc python3 scripts/build_data.py forever
 ```
 
-Downloads are cached in `.cache/wago/`. `spec/data_spec.lua` runs the shipped files through the real search.
+Downloads are cached in `.cache/wago/`. Tables of systems a client doesn't have yet, such as mounts in Classic Era, count as empty (`OPTIONAL_TABLES`). `spec/data_spec.lua` runs the shipped files through the real search.
 
-Each data file holds one Lua table per field with one entry per icon (columns listed at `Catalog.NewIndex`), so the game builds them while loading the file and `Catalog.Parse` takes them over without parsing. Display names are stored in `refs` as references to what uses the icon, which the game looks up in the player's language (`s133` spell, `i6948` item, `c1792` currency, see `Catalog.NameOf`); search uses only the words in `text`, plus the picture tags from `tags`. File names are not stored: the game can't name a file ID, but `Catalog.ResolveId` turns an icon path into its ID with `GetFileIDFromPath`. Achievement titles are left out, only their source is kept: titles rarely say what their icon shows. Sources and classes are bit masks; categories (`class * 256 + subclass`), professions and spells are number lists; colors are four dominant-color slots, each an `l`, `a`, `b`, `w` and `name` column.
+### Which icons
+
+- Every `Interface\Icons` file, plus item and spell icons the client has no file name for (`unnamed_icon_ids` in `scripts/common.py`; the pickers list those by file ID, except housing decor).
+- Blizzard's pickers list only the files named like `PICKER_NAME` and the unnamed ones, but the game accepts any icon. Every picker shows all data icons after its own list (`Catalog.AllRows`).
+- A file showing the same picture as a listed icon, or as one with a lower file ID, is left out (`without_duplicates`, from the picture hashes `build_colors.py` writes to `.cache/icon_pictures.json`).
+- Per client, only icons its install can read are kept (not encrypted, unreleased or missing from its files), which `extract_icons.py` lists in `.cache/readable_icons.json`. The game can't tell them apart: `SetTexture` returns true for them too.
+
+### File format
+
+Each data file holds one Lua table per field with one entry per icon (columns listed at `Catalog.NewIndex`), so the game builds them while loading the file and `Catalog.Parse` takes them over without parsing.
+
+- Display names are stored in `refs` as references to what uses the icon, which the game looks up in the player's language (`s133` spell, `i6948` item, `c1792` currency, see `Catalog.NameOf`).
+- Search uses only the words in `text`, plus the picture tags from `tags`.
+- File names are not stored: the game can't name a file ID, but `Catalog.ResolveId` turns an icon path into its ID with `GetFileIDFromPath`.
+- Achievement titles are left out, only their source is kept: titles rarely say what their icon shows.
+- Sources and classes are bit masks; categories (`class * 256 + subclass`), professions and spells are number lists; colors are four dominant-color slots, each an `l`, `a`, `b`, `w` and `name` column.
+
+### Tokenizer
 
 `build_data.py` tokenizes names the same way `Search.lua` does (normalize, stopwords, stemming), and splits file names at camel-case words (`SoothingMists` → soothing mists) like `Search.FileText`. Change both together; `spec/tokenizer_spec.lua` fails while they differ.
 
