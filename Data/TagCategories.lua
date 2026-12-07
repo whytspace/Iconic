@@ -267,7 +267,7 @@ ns.TAG_CATEGORIES = {
         key = "other",
         label = "Other creatures",
         words = "beholder chimera crawler creature creeper elemental gnoll golem gronn kirin kobold mandrake maw mech "
-          .. "mechanical minotaur monster moonkin naaru pixiu podling quilin ragnaros ravager robot shredder snobold "
+          .. "mechanical minotaur monster moonkin naaru ogre pixiu podling quilin ragnaros ravager robot shredder snobold "
           .. "stalker swamp treant vessel warpstalker zergling",
       },
       {
@@ -283,7 +283,7 @@ ns.TAG_CATEGORIES = {
     words = "alchemist angel archer arm avatar beard bloody body brain chef children clones draenei druid dwarf ear "
       .. "elf eye eyeball face figure foot gnome goblin gruntling guts hand handshake head heart hooded human humanoid "
       .. "hunter intestine jump kick king knight leg lips mage man meditation monk mouth muscle necromancer nerves "
-      .. "ogre orc organ paladin pandaren person pharaoh pilgrim pirate portrait priest queen rider rogue sentinel "
+      .. "orc organ paladin pandaren person pharaoh pilgrim pirate portrait priest queen rider rogue sentinel "
       .. "shaman silhouette soldiers squire stomach tauren thumbs trio troll tumor valkyr viking walrus warlock "
       .. "warrior witch woman worgen",
   },
