@@ -10,8 +10,8 @@ ns.TAG_CATEGORIES = {
       {
         key = "head",
         label = "Head",
-        words = "bandana blindfold bonnet circlet crown earmuffs eyepatch glasses goggles hat helm helmet hood "
-          .. "mask monocle",
+        words = "bandana blindfold bonnet circlet crown earmuffs eyepatch fedora glasses goggles hairpin hat headdress "
+          .. "helm helmet hood mask monocle",
       },
       {
         key = "shoulders",
@@ -144,8 +144,8 @@ ns.TAG_CATEGORIES = {
       {
         key = "gems",
         label = "Gems & crystals",
-        words = "amber artifact buoy citrine crystal diamond gem gemstone geode jewel keystone pearl prism shard "
-          .. "spire",
+        words = "amber artifact bloodstone buoy citrine crystal diamond fragment gem gemstone geode healthstone jewel "
+          .. "keystone pearl prism shard spire",
       },
     },
   },
@@ -156,7 +156,7 @@ ns.TAG_CATEGORIES = {
       {
         key = "potions",
         label = "Potions",
-        words = "bottle container elixir ether flask gourd potion salve vial",
+        words = "bottle container elixir ether flask gourd jug keg potion salve vial",
       },
       {
         key = "food",
@@ -187,16 +187,16 @@ ns.TAG_CATEGORIES = {
       {
         key = "ore",
         label = "Ore & stone",
-        words = "bar block brimstone chunk ingot iron metal nugget ore platinum rock rubble slate stack stone "
+        words = "bar block brimstone chunk fossil ingot iron metal nugget ore platinum rock rubble slate stack stone "
           .. "weight whetstone",
       },
       {
         key = "plants",
         label = "Plants",
         words = "bark berry blossom bough bouquet bramble branch cactus clover coral dandelion flower flytrap forest "
-          .. "frostweed fungus ginseng grass herb kelp leaf lichen lily log lotus marigolds mistletoe moss "
-          .. "mushroom nightshade orchid petal plant pod root rose sage seastalk seed spore sprout stalk stem "
-          .. "stump sugarcane thistle thorn tree vine wheat wood wreath",
+          .. "frostweed fungus ginseng grass herb kelp leaf lichen lily log lotus marigolds mistletoe moss mushroom "
+          .. "nightshade orchid petal plant pod root rose sage sapling seastalk seed spore sprout stalk stem stump "
+          .. "sugarcane thistle thorn tree vine wheat wood wreath",
       },
       {
         key = "cloth",
@@ -248,9 +248,9 @@ ns.TAG_CATEGORIES = {
       {
         key = "insects",
         label = "Insects & critters",
-        words = "bee beetle borer bug butterfly caterpillar cockroach cricket dragonfly firefly fly insect "
-          .. "isopod ladybug larva louse maggot mantid mantis moth pupa roach roly scarab scorpion silithid "
-          .. "snail spider swarmer tarantula tick wasp worm",
+        words = "bee beetle borer bug butterfly caterpillar cockroach cricket dragonfly firefly fly insect isopod "
+          .. "ladybug larva leeches louse maggot mantid mantis moth pupa roach roly scarab scorpion silithid snail "
+          .. "spider swarmer tarantula tick wasp worm",
       },
       {
         key = "reptiles",
@@ -260,15 +260,15 @@ ns.TAG_CATEGORIES = {
       {
         key = "undead",
         label = "Demons & undead",
-        words = "cerberus demon doomguard gargoyle ghost ghoul gravestone imp mummy reaper screaming skeleton skull "
-          .. "spirit tombstone undead vampire voidwalker zombie",
+        words = "abomination cerberus demon doomguard gargoyle ghost ghoul gravestone imp mummy reaper screaming "
+          .. "skeleton skull spirit tombstone undead vampire voidwalker zombie",
       },
       {
         key = "other",
         label = "Other creatures",
-        words = "beholder chimera crawler creature creeper elemental gnoll golem gronn kirin kobold mandrake maw "
-          .. "mech mechanical monster moonkin naaru pixiu podling quilin ragnaros ravager robot shredder "
-          .. "snobold stalker swamp treant vessel warpstalker zergling",
+        words = "beholder chimera crawler creature creeper elemental gnoll golem gronn kirin kobold mandrake maw mech "
+          .. "mechanical minotaur monster moonkin naaru pixiu podling quilin ragnaros ravager robot shredder snobold "
+          .. "stalker swamp treant vessel warpstalker zergling",
       },
       {
         key = "mounts",
@@ -280,36 +280,36 @@ ns.TAG_CATEGORIES = {
   {
     key = "people",
     label = "People & body",
-    words = "angel archer arm avatar beard bloody body brain chef children clones draenei druid dwarf ear elf eye "
-      .. "eyeball face figure foot gnome goblin gruntling guts hand handshake head heart hooded human humanoid "
-      .. "hunter intestine jump kick king knight leg lips mage man meditation monk mouth muscle nerves ogre "
-      .. "orc organ paladin pandaren person pharaoh pilgrim pirate portrait priest queen rider rogue sentinel "
-      .. "shaman silhouette squire stomach tauren thumbs trio troll tumor valkyr viking walrus warlock warrior "
-      .. "witch woman worgen",
+    words = "alchemist angel archer arm avatar beard bloody body brain chef children clones draenei druid dwarf ear "
+      .. "elf eye eyeball face figure foot gnome goblin gruntling guts hand handshake head heart hooded human humanoid "
+      .. "hunter intestine jump kick king knight leg lips mage man meditation monk mouth muscle necromancer nerves "
+      .. "ogre orc organ paladin pandaren person pharaoh pilgrim pirate portrait priest queen rider rogue sentinel "
+      .. "shaman silhouette soldiers squire stomach tauren thumbs trio troll tumor valkyr viking walrus warlock "
+      .. "warrior witch woman worgen",
   },
   {
     key = "parts",
     label = "Animal parts",
-    words = "antler beak bone carapace chitin claw fang feather fin hoof horn husk jaw paw spine spinneret "
-      .. "tail tooth tusk wing",
+    words = "antler beak bone carapace chitin claw fang feather fin gland hoof horn husk jaw paw rib spine spinneret "
+      .. "stinger tail tooth tusk wing",
   },
   {
     key = "magic",
     label = "Magic & effects",
     words = "acid air arc arcane backdraft beam blackhole blast blob blood breath bubble burst cloud cocoon comet "
-      .. "constellation core crack dome drop earth earthquake eclipse ember energy essence explosion fire "
-      .. "fireball flame flare frost frostbolt galaxy glacier glowing glyph gold ground halo hoop hunting ice "
-      .. "inferno karma lasso lava life light lightning magic maim meteor missile mist molten moon night nova "
-      .. "oil ooze overcharge particles planet portal quicksand rain ray rift ripple rockfall rune sandstorm "
-      .. "shadow sigil slam slash slime smoke snow snowball snowflake spark sparkle sphere spike spiral splash "
-      .. "splinter star storm streak sun sunburst swirl swoosh teleport tendril tornado vein void volcano "
-      .. "vortex water wave whirlwind wind wisp wrap",
+      .. "constellation core crack dome drop earth earthquake eclipse ember energy essence explosion fire fireball "
+      .. "flame flare frost frostbolt galaxy glacier glowing glyph gold ground halo hoop hunting ice icicles inferno karma "
+      .. "lasso lava life light lightning magic maim meteor missile mist molten moon night nova oil ooze overcharge "
+      .. "particles planet portal quicksand rain ray rift ripple rockfall rune sandstorm shadow sigil slam slash slime "
+      .. "smoke snow snowball snowflake spark sparkle sphere spike spiral splash splinter star storm streak sun "
+      .. "sunburst swirl swoosh teleport tendril tornado vein void volcano vortex water wave whirlpool whirlwind wind "
+      .. "wisp wrap",
   },
   {
     key = "paper",
     label = "Books & paper",
-    words = "blueprint book card clipboard contract deck envelope letter map math note paper papyrus "
-      .. "parchment poster quill scroll stele tablet ticket tome wrapping",
+    words = "blueprint book card clipboard contract deck envelope ledger letter map math note paper papyrus parchment "
+      .. "poster quill scroll sketch stele tablet ticket tome wrapping",
   },
   {
     key = "bags",
@@ -321,36 +321,37 @@ ns.TAG_CATEGORIES = {
     key = "tools",
     label = "Tools & objects",
     words = "airship altar anchor anvil bait ball balloon basketball battery bed bedroll bell bellows binoculars "
-      .. "birdhouse board boat bobber bomb boombox brazier broom brush button camera campfire candle carpet "
-      .. "carrier cart catapult cauldron chain chair chessboard chime chisel chopper clamp clock cogwheel coil "
-      .. "collector comb communicator compass computer cube cylinder device dice discoball distiller doll "
-      .. "donut drill drone drum dumbbell dynamite emitter engine fan figurine file film firecracker fishing "
-      .. "flamethrower flute flying football fork frame gadget gameboard gate gear giant gizmo glider globe "
-      .. "gondola gong grenade grill grindstone guitar gyrocopter handle harness harp hearthstone helicopter "
-      .. "hobby hoe hook horseshoe hourglass hovercraft idol incense injector kettle key keychain kite ladder "
-      .. "lantern leash lens lightbulb loveseat lure machine magnet magnifier magnifying manacles matchbook "
-      .. "mine mirror module mortar motorcycle multitool needle net noose oilcan oven pan partition pedestal "
-      .. "pickaxe pillar pillow pipe pitchfork pocketwatch popper pot power raft rake razor remote rocket rod "
-      .. "roller rolling room rope rug saddle saw sawblade scarecrow scissors scope screw screwdriver "
-      .. "searchlight sextant sharpening ship shovel siege skiff sled sleigh snowman soccer spanner speaker "
-      .. "spoon sprayer spring spyglass stabilizer statue steamer still stirrup stopwatch submarine sundial "
-      .. "surfboard syringe tank telescope tent tesla throne thumbtack tiki tongs tool toolbox torch totem "
-      .. "train trap triangle trigger trinket trophy trowel trumpet tube turret vehicle vending voodoo wall "
-      .. "watch watering wheel whip whistle windmill wire wok wrench zeppelin",
+      .. "birdhouse board boat bobber bomb boombox branding brazier broom brush button camera campfire candelabra "
+      .. "candle cane carpet carrier cart catapult cauldron chain chair chandelier chessboard chime chisel chopper "
+      .. "clamp clock cogwheel coil collector comb communicator compass computer cube cylinder device dice discoball "
+      .. "distiller doll donut doorknocker dreamcatcher drill drone drum dumbbell dummy dynamite emitter engine fan "
+      .. "figurine file film firecracker fishing flamethrower flute flying football fork frame gadget gameboard gate "
+      .. "gear giant gizmo glider globe gondola gong grenade grill grindstone guitar gyrocopter handle harness harp "
+      .. "hearthstone helicopter hobby hoe hook horseshoe hourglass hovercraft idol incense injector kettle key "
+      .. "keychain kite ladder lantern leash lens lightbulb loveseat lure machine magnet magnifier magnifying manacles "
+      .. "matchbook mine mirror module mortar motorcycle multitool musicbox needle net noose oilcan oven paintbrush "
+      .. "pan partition pedestal pickaxe pillar pillow pipe pitchfork pocketwatch popper pot power puzzlebox raft rake "
+      .. "razor remote rocket rod roller rolling room rope rug saddle saw sawblade scarecrow scissors scope screw "
+      .. "screwdriver searchlight sextant sharpening ship shovel siege skiff sled sleigh snowman soccer spanner "
+      .. "speaker spoon sprayer spring spyglass stabilizer statue statuette steamer still stirrup stopwatch submarine "
+      .. "sundial surfboard syringe tank telescope tent tesla throne thumbtack tiki tongs tool toolbox torch totem "
+      .. "train trap triangle trigger trinket trophy trowel trumpet tube turret umbrella vehicle vending voodoo wagon "
+      .. "wall watch watering wheel whip whistle windchimes windmill wire wok wrench zeppelin",
   },
   {
     key = "places",
     label = "Places & buildings",
     words = "archway arena aurora battleground bridge building canyon castle cave cavern city cliff desert door "
-      .. "doorway dungeon fireplace forge fortress fountain gazebo hall hill house hut iceberg island jungle "
-      .. "lake landscape lighthouse monolith mountain pagoda palace pyramid river ruins shrine temple tomb "
-      .. "tower underwater village watchtower waterfall",
+      .. "doorway dungeon fireplace forge fortress fountain gazebo hall hill house hut iceberg island jungle lake "
+      .. "landscape lighthouse monolith mountain obelisk pagoda palace pyramid river roof ruins sandcastle shrine "
+      .. "stairs storehouse temple tomb tower underwater village watchtower waterfall",
   },
   {
     key = "symbols",
     label = "Symbols",
-    words = "alliance badge banner checkmark chevron chip circle coin crescent crest cross crosshair dark disc "
-      .. "dna emblem filigree flag hexagon horde knot mark medal minus number pattern pawprint pennant pin "
-      .. "plus puzzle question rainbow ribbon seal symbol tapestry target world yin zzz",
+    words = "alliance badge banner checkmark chevron chip circle coin crescent crest cross crosshair dark disc dna "
+      .. "emblem exclamation filigree flag hexagon hieroglyph horde insignia knot logo mark medal minus mosaic number "
+      .. "pattern pawprint pennant pin plus puzzle question rainbow ribbon seal sign speech symbol tapestry target "
+      .. "thumbsdown thumbsup world xp yin zzz",
   },
 }
