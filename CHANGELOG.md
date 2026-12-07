@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v6 - 2026-12-07
+
 - **[New]** About 1,500 more icons: achievement icons, which the game's own icon pickers don't offer. To see them all, use Filter → Source → Achievements. ([#19](https://github.com/whytspace/Iconic/issues/19))
 - **[New]** The Iconic category "Places & buildings", such as caves, villages and castles.
 - **[Change]** Iconic is listed under "User Interface" in the game's AddOn List.
