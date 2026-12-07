@@ -22,6 +22,13 @@ describe("Search", function()
     assert.equals("||||monk sooth mist|", text)
   end)
 
+  it("keeps arena brackets in file names, drops other numbers", function()
+    local FileText = addon.load().Search.FileText
+    assert.equals("||||arena 2v2|", FileText("achievement_arena_2v2_1"))
+    assert.equals("||||arena 10v10|", FileText("Achievement_Arena_10V10_3"))
+    assert.equals("||||helm v|", FileText("inv_helm_01v2"))
+  end)
+
   before_each(function()
     ns = addon.load()
     Search, Catalog, Color = ns.Search, ns.Catalog, ns.Color

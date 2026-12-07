@@ -346,7 +346,7 @@ end
 function View:Fill(textures, extras)
   self.data = ns.LoadData() or self.data
   self.textures = textures
-  self.rows, self.data, self.positions = Catalog.Rows(self.data, textures)
+  self.rows, self.data, self.positions = Catalog.AllRows(self.data, textures)
   self.usable = computeUsable(self.data, extras)
   self.counts = Catalog.Counts(self.data.index, self.rows)
   self.vocabulary = nil
@@ -414,7 +414,8 @@ end
 -- collapsed section, or "absent" from the picker's icons.
 function View:SelectedState()
   local row = self.selectedKey and self.data and self.data.index.byKey[self.selectedKey]
-  if not (row and self.positions and self.positions[row]) then
+  -- Catalog.AllRows lists every data row, plus the picker's own textures.
+  if not (row and self.positions and (row <= self.data.index.dataCount or self.positions[row])) then
     return "absent"
   end
   return self.visibleRows and self.visibleRows[row] and "visible" or "hidden"

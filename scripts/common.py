@@ -10,12 +10,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache")
 WAGO_CACHE = os.path.join(CACHE, "wago")
 ICON_CACHE = os.path.join(CACHE, "icons")
+# Per client, the icons its install can read, written by extract_icons.py.
+READABLE_ICONS = os.path.join(CACHE, "readable_icons.json")
 BRANCHES = ("wow", "wowf", "wow_classic_era", "wow_anniversary", "wow_classic")
 # The clients whose pickers list icons that have no file name.
 UNNAMED_BRANCHES = ("wow", "wowf")
 
-# The Interface\Icons files every client's icon pickers offer by name (checked against in-game exports).
-PICKER_NAME = re.compile(r"(inv|ability|spell)_", re.IGNORECASE)
+# The Interface\Icons files Iconic offers: those Blizzard's pickers list by name (checked against in-game exports), plus achievement icons.
+PICKER_NAME = re.compile(r"(inv|ability|spell|achievement)_", re.IGNORECASE)
 
 
 def log(*args):

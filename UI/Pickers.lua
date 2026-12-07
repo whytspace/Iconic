@@ -139,13 +139,14 @@ function TemplateAdapter.ShowSelectedState(popup, selectedState)
     return
   end
   if selectedState == "visible" then
-    description:SetText(ICON_SELECTION_CLICK)
+    -- Classic clients have no ICON_SELECTION_CLICK or ICON_SELECTION_NOTINLIST.
+    description:SetText(ICON_SELECTION_CLICK or L["Click to view it in the list"])
     description:SetFontObject(GameFontHighlightSmall)
   elseif selectedState == "hidden" then
     description:SetText(L["Click to clear the search and view it"])
     description:SetFontObject(GameFontHighlightSmall)
   else
-    description:SetText(ICON_SELECTION_NOTINLIST)
+    description:SetText(ICON_SELECTION_NOTINLIST or L["This icon is not in the list"])
     description:SetFontObject(GameFontDisableSmall)
   end
   if text.Layout then

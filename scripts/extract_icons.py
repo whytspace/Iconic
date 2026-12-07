@@ -9,13 +9,14 @@ Usage: python3 scripts/extract_icons.py [--wow-dir DIR] [--product wow --product
 
 import argparse
 import csv
+import json
 import os
 import struct
 import sys
 import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import BRANCHES, ICON_CACHE as OUT, cached_icon_names, cached_unnamed_icon_ids, log  # noqa: E402
+from common import BRANCHES, ICON_CACHE as OUT, READABLE_ICONS, cached_icon_names, cached_unnamed_icon_ids, log  # noqa: E402
 
 DEFAULT_WOW = os.environ.get("WOW_DIR", "/Applications/Games/World of Warcraft")
 
@@ -204,21 +205,29 @@ def main():
     log(f"{len(storage.entries)} local storage entries")
     os.makedirs(args.out, exist_ok=True)
     wanted = set(cached_icon_names()) | cached_unnamed_icon_ids()
+    readable = {}
+    if os.path.exists(READABLE_ICONS):
+        with open(READABLE_ICONS, encoding="utf-8") as handle:
+            readable = json.load(handle)
     for product in args.product or BRANCHES:
         # Products share the archives; each has its own root, so a later one adds only icons not yet written.
-        extract(storage, args.wow_dir, product, wanted, args)
+        readable[product] = sorted(extract(storage, args.wow_dir, product, wanted, args))
+    with open(READABLE_ICONS, "w", encoding="utf-8") as handle:
+        json.dump(readable, handle)
 
 
 def extract(storage, wow_dir, product, wanted, args):
+    """Writes the product's icons not extracted yet; returns those its install can read."""
     config = read_config(wow_dir, build_key(wow_dir, product))
     encoding = storage.read(bytes.fromhex(config["encoding"][1]))
     root_ckey = bytes.fromhex(config["root"][0])
     root = storage.read(encoding_lookup(encoding, {root_ckey})[root_ckey])
 
-    todo = {i for i in wanted if not os.path.exists(os.path.join(args.out, f"{i}.blp"))}
-    ckeys = root_lookup(root, todo)
+    # Every icon is read, also those already extracted: another product may store the same file ID encrypted.
+    ckeys = root_lookup(root, wanted)
     ekeys = encoding_lookup(encoding, set(ckeys.values()))
 
+    readable = set()
     written = skipped = broken = missing = 0
     for file_id in sorted(ckeys)[: args.limit]:
         ekey = ekeys.get(ckeys[file_id])
@@ -234,13 +243,17 @@ def extract(storage, wow_dir, product, wanted, args):
             log(f"  skip {file_id}: {error}")
             broken += 1
             continue
-        with open(os.path.join(args.out, f"{file_id}.blp"), "wb") as out:
-            out.write(body)
-        written += 1
+        readable.add(file_id)
+        path = os.path.join(args.out, f"{file_id}.blp")
+        if not os.path.exists(path):
+            with open(path, "wb") as out:
+                out.write(body)
+            written += 1
     log(
-        f"{product} ({config.get('build-name', ['?'])[0]}): {len(todo)} icons to extract, wrote {written}, "
+        f"{product} ({config.get('build-name', ['?'])[0]}): {len(ckeys)} icons, wrote {written}, "
         f"{missing} not stored locally, {skipped} in unsupported encodings, {broken} unreadable"
     )
+    return readable
 
 
 if __name__ == "__main__":

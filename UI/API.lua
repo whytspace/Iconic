@@ -22,7 +22,7 @@ end
 -- function returning it once it exists. Frames built on IconSelectorPopupFrameTemplate need no adapter;
 -- others pass functions overriding Pickers.TemplateAdapter (each gets the frame first):
 --   Anchor(frame, viewFrame), AnchorFooter(frame, footer), GetTextures(frame) -> textures, extras, GetIcon(frame) -> texture,
---   SetIcon(frame, texture, position), IsDragging(frame) -> bool, HideNative(frame),
+--   SetIcon(frame, texture, position) (position nil for icons not in GetTextures), IsDragging(frame) -> bool, HideNative(frame),
 --   HookStateChanges(frame, onChange), HookConfirm(frame, onConfirm),
 --   ShowSelectedState(frame, state) with state "visible", "hidden" or "absent",
 --   HookSelectedIconClick(frame, onClick, onTextReset),

@@ -21,6 +21,8 @@ describe("Tokenizer in Search.lua and build_data.py", function()
     "spell_holy_SoothingMists",
     "INV_Sword_04",
     "achievement_boss_ragnaros",
+    "Achievement_Arena_3V3_5",
+    "inv_helm_mail_01v2",
   }
 
   -- Runs build_data.py's tokenizer on `lines` (one input per line); returns its output lines.

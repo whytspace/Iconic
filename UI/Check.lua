@@ -50,6 +50,9 @@ local OPTIONAL = {
 -- Searches every client's data answers.
 local QUERIES = { "sword", "fire", "shield", "heal" }
 
+-- achievement_arena_2v2_1: an achievement icon every client has, which Blizzard's pickers don't list.
+local ACHIEVEMENT_ICON = 236323
+
 -- Picker frames of the game's UI, with the load-on-demand add-on that creates each. Only the macro UI is loaded
 -- here: other clients' add-ons can be present but broken in this one.
 local PICKERS = {
@@ -158,6 +161,15 @@ function Check:Searches()
       return #results > 0 and not isLoose, #results .. " results"
     end)
   end
+  self:Run('search "arena" finds an achievement icon', function()
+    local results = ns.Search.Find(data.index, rows, "arena", opts)
+    for _, row in ipairs(results) do
+      if data.index.key[row] == ACHIEVEMENT_ICON then
+        return true, #results .. " results"
+      end
+    end
+    return false, ACHIEVEMENT_ICON .. " not among " .. #results .. " results"
+  end)
   self:Run("color chip red", function()
     local red = ns.Color.FromHex(ns.Color.Preset("red").hex)
     local chip = { target = ns.Color.ChipTarget(red.r, red.g, red.b) }
@@ -250,6 +262,18 @@ function Check:Windows(done)
       local state = ns.Pickers.attached[MacroPopupFrame]
       local ok, detail = viewFilled(state and state.view)
       return ok and not MacroPopupFrame.IconSelector:IsShown(), detail
+    end)
+    self:Run("macro picker lists achievement icons", function()
+      local view = opened and ns.Pickers.attached[MacroPopupFrame] and ns.Pickers.attached[MacroPopupFrame].view
+      if not (view and view.rows) then
+        return false, "Iconic's grid not shown"
+      end
+      local selected = view.selectedTexture
+      view:SetSelected(ACHIEVEMENT_ICON)
+      local listed = view:SelectedState() ~= "absent"
+      view:SetSelected(selected)
+      local sources = view.counts and view.counts.source.A or 0
+      return listed and sources > 0, ("%d listed, %d under Achievements"):format(ACHIEVEMENT_ICON, sources)
     end)
     self:Run("browser lists the macro picker's icons", function()
       if not opened then

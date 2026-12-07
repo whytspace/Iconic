@@ -12,6 +12,7 @@ Catalog.SOURCES = {
   { key = "I", bit = 2, label = "Items" },
   { key = "M", bit = 4, label = "Mounts" },
   { key = "P", bit = 8, label = "Pets" },
+  { key = "A", bit = 16, label = "Achievements" },
   { key = "C", bit = 32, label = "Currencies" },
 }
 
@@ -179,6 +180,7 @@ end
 function Catalog.NewIndex()
   return {
     count = 0,
+    dataCount = 0,
     byKey = {},
     key = {},
     id = {},
@@ -299,7 +301,7 @@ function Catalog.Parse(raw)
     local id = ids[row]
     key[row], texture[row], byKey[id] = id, id, row
   end
-  index.count = #ids
+  index.count, index.dataCount = #ids, #ids
   addTags(index)
   index.tagCategory = tagCategories(index)
   index.categoryWords = categoryWords(data)
@@ -368,6 +370,18 @@ function Catalog.Rows(data, textures)
   return rows, data, seen
 end
 
+-- Catalog.Rows, then every icon of the data the textures leave out; those have no position.
+function Catalog.AllRows(data, textures)
+  local rows, positions
+  rows, data, positions = Catalog.Rows(data, textures)
+  for row = 1, data.index.dataCount do
+    if not positions[row] then
+      rows[#rows + 1] = row
+    end
+  end
+  return rows, data, positions
+end
+
 function Catalog.HasClass(mask, classId)
   return hasBit(mask, 2 ^ (classId - 1))
 end
@@ -410,8 +424,7 @@ local DIMENSION_MATCHERS = {
   source = function(index, row, selected)
     local src = index.sourceMask[row]
     for key in pairs(selected) do
-      -- A saved filter may name a source that is gone (achievements).
-      if SOURCE_BITS[key] and hasBit(src, SOURCE_BITS[key]) then
+      if hasBit(src, SOURCE_BITS[key]) then
         return true
       end
     end

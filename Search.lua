@@ -106,10 +106,17 @@ function Search.Tokens(text)
   return tokens
 end
 
+-- Numbers dropped from a file name's words, except in arena brackets such as "2v2". Mirrored in build_data.py.
+local function dropNumbers(word)
+  if not find(lower(word), "^(%d+)v%1$") then
+    return (gsub(word, "%d+", " "))
+  end
+end
+
 -- Search text for an icon without data: only its file name is known. Camel-case words split as in build_data.py.
 function Search.FileText(file)
   local list = {}
-  for _, token in ipairs(Search.Tokens(gsub(gsub(file or "", "(%l)(%u)", "%1 %2"), "%d+", " "))) do
+  for _, token in ipairs(Search.Tokens(gsub(gsub(file or "", "(%l)(%u)", "%1 %2"), "%w+", dropNumbers))) do
     if not FILE_NOISE[token] then
       list[#list + 1] = token
     end

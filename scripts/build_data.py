@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CACHE, PICKER_NAME, ROOT, UNNAMED_BRANCHES, WAGO_CACHE, cached_icon_names, log, manifest_icons, unnamed_icon_ids  # noqa: E402
+from common import CACHE, PICKER_NAME, ROOT, UNNAMED_BRANCHES, READABLE_ICONS, WAGO_CACHE, cached_icon_names, log, manifest_icons, unnamed_icon_ids  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "Iconic_Data")
 
@@ -213,9 +213,15 @@ def desc_tokens(text, stopwords=DESC_STOPWORDS):
             yield token
 
 
+def drop_numbers(match):
+    """Mirror of dropNumbers in Search.lua: numbers dropped from a word, except in arena brackets such as "2v2"."""
+    word = match.group(0)
+    return word if re.fullmatch(r"(\d+)v\1", word, re.IGNORECASE) else re.sub(r"\d+", " ", word)
+
+
 def file_tokens(file):
-    """Mirror of Search.FileText in Search.lua: camel-case words split, digits and noise words dropped."""
-    return [t for t in tokens(re.sub(r"\d+", " ", CAMEL.sub(" ", file))) if t not in FILE_NOISE]
+    """Mirror of Search.FileText in Search.lua: camel-case words split, numbers and noise words dropped."""
+    return [t for t in tokens(re.sub(r"[A-Za-z0-9]+", drop_numbers, CAMEL.sub(" ", file))) if t not in FILE_NOISE]
 
 
 def search_text(names, file, desc):
@@ -278,10 +284,10 @@ class Icon:
 TABLES = [
     "ManifestInterfaceData", "SpellName", "Spell", "SpellMisc", "SkillLineAbility", "SkillLine", "SkillRaceClassInfo",
     "ChrClasses", "Item", "ItemSparse", "ItemModifiedAppearance", "ItemAppearance", "ItemClass", "ItemSubClass",
-    "Mount", "BattlePetSpecies", "CurrencyTypes",
+    "Mount", "BattlePetSpecies", "CurrencyTypes", "Achievement",
 ]
 # Tables of systems older clients don't have yet (wago.tools answers 400 for them); missing ones count as empty.
-OPTIONAL_TABLES = {"Mount", "BattlePetSpecies", "CurrencyTypes"}
+OPTIONAL_TABLES = {"Mount", "BattlePetSpecies", "CurrencyTypes", "Achievement"}
 
 
 class Icons(dict):
@@ -306,7 +312,7 @@ def load_tables(branch, refresh, locale):
     return tables, newest_version(versions)
 
 
-def picker_icons(tables, stopwords):
+def picker_icons(tables, branch, stopwords):
     icons = Icons()
     own = {}
     for file_id, name in manifest_icons(tables["ManifestInterfaceData"]):
@@ -322,7 +328,9 @@ def picker_icons(tables, stopwords):
     for file_id, tags in load_tags().items():
         if file_id in icons:
             icons[file_id].tags = tags
-    return icons
+    # Icons this client can't read (encrypted, unreleased or not among its files) show as missing textures.
+    readable = load_readable(branch)
+    return Icons({file_id: icon for file_id, icon in icons.items() if file_id in readable})
 
 
 def playable_classes(tables):
@@ -443,6 +451,14 @@ def add_currencies(tables, icons):
             target.add_name(TIER_CURRENCY, row["Name_lang"], f"c{num(row['ID'])}")
 
 
+def add_achievements(tables, icons):
+    """Only the source: achievement titles rarely say what their icon shows."""
+    for row in tables["Achievement"]:
+        target = icons.at(row["IconFileID"])
+        if target and clean_name(row["Title_lang"]):
+            target.sources.add("A")
+
+
 def add_other_spells(icons, spells):
     for spell_id, file_id in spells.icon.items():
         target = icons.at(file_id)
@@ -485,7 +501,7 @@ def item_class_names(tables, icons):
 def build(flavor, refresh, locale=None):
     branch = FLAVORS[flavor]["branch"]
     tables, build_version = load_tables(branch, refresh, locale)
-    icons = picker_icons(tables, DESC_STOPWORDS | LOCALE_DESC_STOPWORDS.get(locale, set()))
+    icons = picker_icons(tables, branch, DESC_STOPWORDS | LOCALE_DESC_STOPWORDS.get(locale, set()))
     log(f"{flavor}{' ' + locale if locale else ''}: {len(icons)} icons")
     classes, class_by_token = playable_classes(tables)
     spells = Spells(tables)
@@ -495,6 +511,7 @@ def build(flavor, refresh, locale=None):
     add_pets(tables, icons, spells)
     add_items(tables, icons)
     add_currencies(tables, icons)
+    add_achievements(tables, icons)
     add_other_spells(icons, spells)
     add_file_name_fallbacks(icons, class_by_token)
     return build_version, branch, icons, classes, item_class_names(tables, icons), professions
@@ -516,7 +533,7 @@ def lookup_body(mapping):
 
 
 # Must match Catalog.SOURCES in Catalog.lua.
-SOURCE_BITS = {"S": 1, "I": 2, "M": 4, "P": 8, "C": 32}  # 16 was achievements
+SOURCE_BITS = {"S": 1, "I": 2, "M": 4, "P": 8, "A": 16, "C": 32}
 
 
 def load_colors():
@@ -528,6 +545,17 @@ def load_colors():
         reader = csv.reader(handle)
         columns = next(reader)[1:]
         return columns, {int(row[0]): row[1:] for row in reader}
+
+
+def load_readable(branch):
+    """File IDs of the icons this client's install can read, from extract_icons.py."""
+    if not os.path.exists(READABLE_ICONS):
+        sys.exit(f"missing {READABLE_ICONS}; run scripts/extract_icons.py first")
+    with open(READABLE_ICONS, encoding="utf-8") as handle:
+        readable = json.load(handle)
+    if branch not in readable:
+        sys.exit(f"{READABLE_ICONS} has no {branch}; run scripts/extract_icons.py --product {branch}")
+    return set(readable[branch])
 
 
 def lua_string(text):

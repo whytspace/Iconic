@@ -61,6 +61,23 @@ describe("Catalog", function()
     assert.are.same({ 10, 20, 30, 40, 50, "Interface\\Icons\\Unknown_Thing" }, keys(rows))
   end)
 
+  it("appends the data icons the textures leave out, without a position", function()
+    local all, _, positions = Catalog.AllRows(data, { 40, "Interface\\Icons\\Unknown_Thing", 10 })
+    assert.are.same({ 40, "Interface\\Icons\\Unknown_Thing", 10, 20, 30, 50 }, keys(all))
+    assert.are.equal(3, positions[data.index.byKey[10]])
+    assert.is_nil(positions[data.index.byKey[20]])
+  end)
+
+  it("filters by the Achievements source", function()
+    local achievement = Catalog.Parse(addon.fakeData(ns, {
+      { "1", "achievement_guildperk_mrpopularity", sources = "A" },
+      { "2", "inv_sword_04", sources = "I" },
+    }))
+    local all = Catalog.AllRows(achievement, {})
+    local filtered = Catalog.Filter(achievement.index, all, { source = { A = true } })
+    assert.are.same({ 1 }, filtered)
+  end)
+
   it("combines filter values with OR inside and AND across dimensions", function()
     local function filtered(filters)
       return keys(Catalog.Filter(data.index, rows, filters))

@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+- **[New]** About 1,500 more icons: achievement icons, which the game's own icon pickers don't offer. To see them all, use Filter → Source → Achievements. ([#19](https://github.com/whytspace/Iconic/issues/19))
 - **[Change]** Iconic is listed under "User Interface" in the game's AddOn List.
+- **[Fix]** Searches like "2v2" or "3v3" no longer miss arena icons.
+- **[Fix]** In Classic, the icon picker now also shows whether the selected icon is in the list.
 
 ## v5 - 2026-11-29
 

@@ -24,6 +24,7 @@ This is where **Iconic** comes in. It adds a search box, filters and categories 
 
 ## Finding icons
 
+- **More icons than WoW's own picker:** about 1,500 achievement icons it leaves out, for your macros, equipment sets and bank tabs.
 - **What icons show:** we analyzed over 30,000 icons, so you can search by what they show, such as "werewolf" or "rose". Spell, item, mount, pet and currency names work too, and typos still find close matches.
 - **Colors:** search by one or more colors. Icons are sorted by how closely they match. Looking for an icon that's red and green? Iconic has you covered.
 - **Filters:** source, class, Blizzard category, Iconic category and profession, or only your own spells and items.
