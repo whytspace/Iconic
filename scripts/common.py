@@ -2,6 +2,7 @@
 
 import csv
 import functools
+import json
 import os
 import re
 import sys
@@ -12,12 +13,14 @@ WAGO_CACHE = os.path.join(CACHE, "wago")
 ICON_CACHE = os.path.join(CACHE, "icons")
 # Per client, the icons its install can read, written by extract_icons.py.
 READABLE_ICONS = os.path.join(CACHE, "readable_icons.json")
+# File ID -> hash of the icon's picture, written by build_colors.py.
+ICON_PICTURES = os.path.join(CACHE, "icon_pictures.json")
 BRANCHES = ("wow", "wowf", "wow_classic_era", "wow_anniversary", "wow_classic")
 # The clients whose pickers list icons that have no file name.
 UNNAMED_BRANCHES = ("wow", "wowf")
 
-# The Interface\Icons files Iconic offers: those Blizzard's pickers list by name (checked against in-game exports), plus achievement icons.
-PICKER_NAME = re.compile(r"(inv|ability|spell|achievement)_", re.IGNORECASE)
+# The Interface\Icons files Blizzard's pickers list by name (checked against in-game exports).
+PICKER_NAME = re.compile(r"(inv|ability|spell)_", re.IGNORECASE)
 
 
 def log(*args):
@@ -55,6 +58,28 @@ def unnamed_icon_ids(tables, named):
             used.add(_int(row["IconFileDataID"]))
             used.add(appearance_icon.get(item_appearance.get(_int(row["ID"])), 0))
     return {i for i in used if i and i not in named}
+
+
+def without_duplicates(ids, names):
+    """`ids` without the icons whose picture an icon Blizzard's pickers list, or one with a lower file ID, shows too.
+    `names` maps file IDs to file names; icons without one are listed by the pickers."""
+    if not os.path.exists(ICON_PICTURES):
+        sys.exit(f"missing {ICON_PICTURES}; run scripts/build_colors.py first")
+    with open(ICON_PICTURES, encoding="utf-8") as handle:
+        pictures = {int(k): v for k, v in json.load(handle).items()}
+
+    def listed(file_id):
+        name = names.get(file_id, "")
+        return not name or PICKER_NAME.match(name)
+
+    kept, seen = set(), set()
+    for file_id in sorted(ids, key=lambda i: (not listed(i), i)):
+        picture = pictures.get(file_id)
+        # Listed icons stay even as duplicates: the pickers show them anyway.
+        if listed(file_id) or picture is None or picture not in seen:
+            kept.add(file_id)
+            seen.add(picture)
+    return kept
 
 
 @functools.lru_cache

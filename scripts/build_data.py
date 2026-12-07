@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CACHE, PICKER_NAME, ROOT, UNNAMED_BRANCHES, READABLE_ICONS, WAGO_CACHE, cached_icon_names, log, manifest_icons, unnamed_icon_ids  # noqa: E402
+from common import CACHE, ROOT, UNNAMED_BRANCHES, READABLE_ICONS, WAGO_CACHE, cached_icon_names, log, manifest_icons, unnamed_icon_ids, without_duplicates  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "Iconic_Data")
 
@@ -317,20 +317,18 @@ def picker_icons(tables, branch, stopwords):
     own = {}
     for file_id, name in manifest_icons(tables["ManifestInterfaceData"]):
         own[file_id] = name
-        if PICKER_NAME.match(name):
-            icons[file_id] = Icon(name, stopwords)
+        icons[file_id] = Icon(name, stopwords)
     # Item and spell icons this client has no file name for; another client's name, when it has one, gives file words.
     names = cached_icon_names(UNNAMED_BRANCHES, missing_ok=True)
     for file_id in unnamed_icon_ids(tables, own):
-        name = names.get(file_id, "")
-        if not name or PICKER_NAME.match(name):
-            icons[file_id] = Icon(name, stopwords)
+        icons[file_id] = Icon(names.get(file_id, ""), stopwords)
     for file_id, tags in load_tags().items():
         if file_id in icons:
             icons[file_id].tags = tags
     # Icons this client can't read (encrypted, unreleased or not among its files) show as missing textures.
     readable = load_readable(branch)
-    return Icons({file_id: icon for file_id, icon in icons.items() if file_id in readable})
+    offered = without_duplicates({i for i in icons if i in readable}, own)
+    return Icons({file_id: icon for file_id, icon in icons.items() if file_id in offered})
 
 
 def playable_classes(tables):

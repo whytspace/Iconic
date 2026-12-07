@@ -18,7 +18,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CACHE, ICON_CACHE as ICONS, PICKER_NAME, ROOT, cached_icon_names, cached_unnamed_icon_ids, log  # noqa: E402
+from common import CACHE, ICON_CACHE as ICONS, ROOT, cached_icon_names, cached_unnamed_icon_ids, log, without_duplicates  # noqa: E402
 
 CHUNKS = os.path.join(CACHE, "tags", "chunks")
 TAGS = os.path.join(ROOT, "scripts", "icon_tags.json")
@@ -29,8 +29,8 @@ WORD = re.compile(r"[a-z]+")
 
 
 def wanted(names):
-    """Icons to tag: picker-named ones and those the pickers list by file ID only."""
-    return {i for i, name in names.items() if PICKER_NAME.match(name)} | cached_unnamed_icon_ids()
+    """Icons to tag: every icon file and those the pickers list by file ID only, without duplicate pictures."""
+    return without_duplicates(set(names) | cached_unnamed_icon_ids(), names)
 
 
 def load_tags():

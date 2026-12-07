@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **[New]** About 1,450 more icons that the game's own icon pickers don't offer, such as class icons, trade goods and the newest Midnight icons.
+
 ## v6 - 2026-12-07
 
 - **[New]** About 1,500 more icons: achievement icons, which the game's own icon pickers don't offer. To see them all, use Filter → Source → Achievements. ([#19](https://github.com/whytspace/Iconic/issues/19))

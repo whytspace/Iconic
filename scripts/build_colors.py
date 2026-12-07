@@ -12,6 +12,8 @@ Usage:
 import argparse
 import csv
 import functools
+import hashlib
+import json
 import math
 import multiprocessing
 import os
@@ -21,7 +23,7 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CACHE, ICON_CACHE, cached_icon_names, cached_unnamed_icon_ids, log  # noqa: E402
+from common import CACHE, ICON_CACHE, ICON_PICTURES, cached_icon_names, cached_unnamed_icon_ids, log  # noqa: E402
 
 SHEET_DIR = os.path.join(CACHE, "colors")
 OUT = os.path.join(CACHE, "icon_colors.csv")
@@ -170,26 +172,33 @@ def dominant_colors(file_id):
     return [(c, w / kept_total) for c, w in kept]
 
 
+def picture(file_id):
+    """Hash of the icon's picture at 64px, equal for files that show the same pixels."""
+    return hashlib.md5(open_icon(icon_path(file_id)).convert("RGB").resize((64, 64)).tobytes()).hexdigest()
+
+
 def analyze(file_id):
     try:
-        return file_id, dominant_colors(file_id)
+        return file_id, dominant_colors(file_id), picture(file_id)
     except (OSError, ValueError, NotImplementedError) as err:
         log(f"  skip {file_id}: {err}")
-        return file_id, []
+        return file_id, [], None
 
 
 def analyze_all(ids):
     present = [i for i in ids if os.path.exists(icon_path(i))]
     if len(present) < len(ids):
         log(f"{len(ids) - len(present)} icons have no image; run scripts/extract_icons.py")
-    colors = {}
+    colors, pictures = {}, {}
     with multiprocessing.Pool() as pool:
-        for n, (file_id, found) in enumerate(pool.imap(analyze, present, chunksize=64), 1):
+        for n, (file_id, found, hashed) in enumerate(pool.imap(analyze, present, chunksize=64), 1):
             if found:
                 colors[file_id] = found
+            if hashed:
+                pictures[file_id] = hashed
             if n % 5000 == 0:
                 log(f"  analyzed {n}/{len(present)}")
-    return colors
+    return colors, pictures
 
 
 def write_csv(colors):
@@ -230,8 +239,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sheets", action="store_true", help="write a contact sheet of the top icons per color")
     args = parser.parse_args()
-    colors = analyze_all(sorted(set(cached_icon_names()) | cached_unnamed_icon_ids()))
+    colors, pictures = analyze_all(sorted(set(cached_icon_names()) | cached_unnamed_icon_ids()))
     write_csv(colors)
+    with open(ICON_PICTURES, "w", encoding="utf-8") as handle:
+        json.dump(pictures, handle)
     if args.sheets:
         write_sheets(colors)
 

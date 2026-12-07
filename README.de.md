@@ -24,7 +24,7 @@ Genau dafür gibt es **Iconic**. Es erweitert die Icon-Auswahl um Suche, Filter 
 
 ## Icons finden
 
-- **Mehr Icons als in WoWs eigener Auswahl:** rund 1.500 Erfolgs-Icons, die dort fehlen – für Makros, Ausrüstungssets und Banktabs.
+- **Mehr Icons als in WoWs eigener Auswahl:** rund 3.000 Icons, die dort fehlen, etwa Erfolgs-, Klassen- und Handwerkswaren-Icons – für Makros, Ausrüstungssets und Banktabs.
 - **Nach Motiv:** Wir haben über 30.000 Icons ausgewertet. Du kannst also nach dem suchen, was darauf zu sehen ist, zum Beispiel „Werwolf“ oder „Rose“. Auch Namen von Zaubern, Gegenständen, Reittieren, Haustieren und Währungen funktionieren – und Tippfehler verzeiht die Suche auch.
 - **Nach Farbe:** Such nach Farben, die besten Treffer stehen oben. Du suchst ein Icon mit mehreren Farben, zum Beispiel Rot und Grün? Kein Problem.
 - **Filter:** nach Herkunft, Klasse, Blizzard-Kategorie, Iconic-Kategorie und Beruf – oder nur deine eigenen Zauber und Gegenstände.
