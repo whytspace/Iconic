@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v7 - 2026-12-07
+
 - **[New]** About 1,450 more icons that the game's own icon pickers don't offer, such as class icons, trade goods and the newest Midnight icons.
 - **[Change]** Ogre icons are under the Iconic category "Creatures › Other" instead of "People & body".
 

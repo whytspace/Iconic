@@ -4,7 +4,7 @@
 ## Category: User Interface
 ## Category-deDE: Benutzerinterface
 ## Author: whytspace
-## Version: 6
+## Version: 7
 ## IconTexture: Interface\AddOns\Iconic\Assets\logo
 ## SavedVariables: IconicDB
 ## X-Website: https://github.com/whytspace/Iconic
