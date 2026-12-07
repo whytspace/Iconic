@@ -80,6 +80,7 @@ ns.Locales.deDE = {
   ["Shoulders"] = "Schultern",
   ["Staves"] = "Stäbe",
   ["Swords"] = "Schwerter",
+  ["Places & buildings"] = "Orte & Gebäude",
   ["Symbols"] = "Symbole",
   ["Tools & objects"] = "Werkzeuge & Gegenstände",
   ["Waist"] = "Taille",

@@ -220,11 +220,13 @@ abgerundet	rounded
 abgeschlossen	locked
 abgetrennt	severed
 abschuss	launch
-abzeichen	badge
+abzeichen	badge insignia
 abzug	trigger
 achse	axle
 acht	eight
 achteck	octagon
+acker	field
+ackerbau	farming
 ader	vein
 adern	vein
 adler	eagle
@@ -235,14 +237,18 @@ ahorn	maple
 albatro	albatross
 albtraum	nightmare
 alchemie	alchemy
+alembik	alembic
 alkohol	alcohol
 alle	all
 allianz	alliance
 alpaka	alpaca
 alptraum	nightmare
 alraune	mandrake
+alteste	elder
+altester	elder
 amboss	anvil
 ammonit	ammonite
+amor	cupid
 amphibie	amphibian
 amulett	amulet locket
 anana	pineapple
@@ -253,6 +259,7 @@ angeln	fishing
 angelpose	bobber
 angelschnur	line
 angespannt	flexed
+angler	fisherman
 anglerfisch	anglerfish frogfish
 angriff	attack
 angst	fear
@@ -260,7 +267,7 @@ angstlich	afraid scared
 anhanger	charm pendant
 anker	anchor
 anleitung	manual
-anspannen	flexing
+anspannen	flex flexing
 anspringen	pounce
 anstecknadel	pin
 ansturm	charge charging rush
@@ -273,6 +280,7 @@ anzug	suit
 apfel	apple
 apparat	contraption gizmo
 ara	macaw
+architektur	architecture
 arkan	arcane
 arkti	arctic
 arktisch	arctic
@@ -321,8 +329,10 @@ augenlid	eyelid
 ausbruch	eruption
 ausfall	lunge
 ausgezogen	undressed
+ausrufezeichen	exclamation
 ausrustung	gear kit
 aussaugen	drain
+ausserirdischer	alien
 auster	oyster
 auszeichnung	award
 automat	automaton vending
@@ -369,6 +379,7 @@ baumstamm	log
 baumstamme	log
 baumstumpf	stump
 bauplan	blueprint schematic
+bauwerk	structure
 beben	quake
 becher	cup mug tumbler
 becken	pool
@@ -474,7 +485,7 @@ blutrausch	bloodlust
 blutstein	bloodstone
 blutung	bleed bleeding
 blutunterlaufen	bloodshot
-boden	ground
+boden	floor ground
 boe	gust
 bogen	arc arch archway bow
 bogenschiessen	archery
@@ -499,15 +510,18 @@ braten	frying roast
 bratensosse	gravy
 bratspiess	spit
 brauen	brewing
+brauerei	brewery
 braufest	brewfest
 braun	brown
 brechen	break
 breit	broad wide
 breitschwert	broadsword claymore
+brennblase	still
 brennen	burn
 brennend	burning
 brenner	burner
 brennerei	distiller
+brennofen	kiln
 brett	board
 bretter	planks
 brezel	pretzel
@@ -546,7 +560,7 @@ bumerang	boomerang
 bund	waistband
 bundel	bunch bundle
 bunt	colorful
-burg	castle
+burg	castle fortress
 burgunder	burgundy
 burste	brush
 buschel	cluster tuft
@@ -561,7 +575,7 @@ citrin	citrine
 clownfisch	clownfish
 creme	cream
 dach	roof
-dame	checkers
+dame	checkers lady
 damon	demon devil
 damonen	demon
 damonin	demoness
@@ -571,10 +585,12 @@ dampfgarer	steamer
 dampfkorb	steamer
 darm	intestine
 darme	intestine
+daumen	thumbs
 decke	blanket
 deckel	lid
 deckung	cover
-destille	distiller
+destille	distiller still
+destillierkolben	alembic
 detektiv	detective
 detonation	blast
 detonieren	detonate
@@ -598,6 +614,7 @@ donner	thunder
 donnerbuchse	blunderbuss
 donut	doughnut
 doppelt	double dual
+dorf	village
 dorn	thorn
 dornbusch	bramble
 dornen	thorn
@@ -626,7 +643,9 @@ drohne	drone
 druckflaschen	tank
 druide	druid
 druse	gland
+dschungel	jungle
 duell	dueling
+dunen	dunes
 dunger	fertilizer
 dunkel	dark
 dunkelbier	stout
@@ -635,6 +654,7 @@ dunkelmond	darkmoon
 dunkelrot	maroon
 dunn	thin
 dunst	haze mist
+durchgang	doorway
 duse	jet
 dusterni	gloom
 dynamit	dynamite
@@ -665,6 +685,7 @@ einschlag	impact
 einsiedler	hermit
 eintopf	stew
 eis	ice
+eisberg	iceberg
 eisen	iron
 eisenschuh	sabaton
 eisenschuhe	sabatons
@@ -780,6 +801,7 @@ feiern	celebration
 feiertag	holiday
 feile	file
 fel	rock
+feld	field
 feldflasche	canteen
 fell	fur hide pelt
 felsbrocken	boulder
@@ -795,6 +817,7 @@ fesseln	bind bindings manacles shackle
 festgeschnallt	strapped
 festlich	festive
 festmahl	feast
+festung	fort fortress
 fetisch	fetish
 fett	fat
 feuer	fire
@@ -814,6 +837,7 @@ filz	felt
 fingerknochel	knuckles
 finsterni	darkness eclipse gloom
 fisch	fish
+fischer	fisherman
 fischfrikadelle	fishcake
 fischgrate	fishbone
 fischkuchen	fishcake
@@ -831,8 +855,9 @@ flaschchen	phial vial
 flasche	bottle flask
 flaschen	bottle flask
 flaschenkurbi	gourd
-flauschig	fluffy fuzzy
+flauschig	fluffy furry fuzzy
 flechte	lichen
+flechten	braids
 flecken	spots
 fledermau	bat
 flegel	flail
@@ -908,11 +933,13 @@ funken	spark
 furcht	afraid fear
 furor	fury
 fursprache	intercession
+furst	lord
 fuss	foot
 fussabdruck	footprint
 fussabdrucke	footprint
 fussball	football soccer
 fussbandagen	footwraps
+fussboden	floor
 fusse	feet foot
 fussspuren	footprint
 fusswickel	footwraps
@@ -976,6 +1003,7 @@ geisterhaft	ghostly spectral
 gekocht	cooked
 gekreuzt	crossed
 gekrummt	curved
+gelande	terrain
 gelb	yellow
 geld	cash money
 geldbeutel	purse
@@ -994,6 +1022,7 @@ gepanzert	armored plated
 gepolstert	padded
 gerade	straight
 gerat	device gadget
+gerechtigkeit	justice
 gericht	dish
 gerillt	ridged
 gerippt	ribbed
@@ -1045,10 +1074,12 @@ gewicht	weight
 gewichte	weight
 gewichtsstein	weightstone
 gewirr	tangle
+gewolbe	vault
 gewolbt	arched
 geworfen	thrown
 gewurz	spice
 gewurze	spice
+geysir	geyser
 gezackt	jagged serrated
 gezahnt	serrated
 gezeichnet	marked
@@ -1080,6 +1111,7 @@ glefen	glaive
 gleich	equals
 gleichgewicht	balance
 gleichungen	equations
+gleise	rails
 gleiten	gliding
 gleiter	glider skimmer
 gletscher	glacier
@@ -1108,16 +1140,19 @@ gnomisch	gnomish
 goldfarben	golden
 goldfisch	goldfish
 gondel	gondola
+gotisch	gothic
 gottesanbeterin	mantis
 gottlich	divine
 gotze	idol
 gotzenbild	idol
 gra	grass
-grab	grave
+grab	grave tomb
 graben	digging
+grabmal	tomb
 grabstein	gravestone tombstone
 granatapfel	pomegranate
 granate	grenade
+grasland	grassland
 grate	fishbone ridges
 grau	gray grey
 grauen	dread horror
@@ -1140,6 +1175,7 @@ grun	green
 grunkohl	kale
 grunzl	gruntling
 gruppe	group
+gruselig	spooky
 gummi	rubber
 gurt	strap
 gurtband	webbing
@@ -1161,6 +1197,7 @@ hahn	rooster
 hahnchenkeule	drumstick
 hahnchenstreifen	tenders
 hai	shark
+hakchen	checkmark
 haken	hook
 hal	neck
 halb	half
@@ -1178,12 +1215,14 @@ handbandagen	handwraps
 handbeil	hatchet
 handbuch	manual
 hande	hand hands
+handedruck	handshake
 handflache	palm
 handgelenk	wrist
 handgelenkwickel	wristwraps
 handlanger	minion
 handschelle	manacle
 handschellen	cuff cuffs manacles
+handschlag	handshake
 handschuh	gauntlet glove
 handschuhe	gauntlet gauntlets glove gloves grips handguards mitts
 handschutz	handguard handguards
@@ -1201,6 +1240,7 @@ hast	rush
 hau	house
 haube	bonnet
 haufen	cluster heap mound pile
+hauptmanner	captains
 hausschuh	slipper
 hausschuhe	slipper slippers
 haustier	pet
@@ -1235,6 +1275,8 @@ herbst	autumn
 herd	hearth
 herde	flock
 heroismu	heroism
+herr	lord
+herrenhau	mansion
 herrscher	ruler
 herstellung	crafting
 hervortretend	bulging
@@ -1254,12 +1296,14 @@ himmlisch	celestial
 hinrichten	execute
 hirsch	deer stag
 hirschfleisch	venison
+hirschhaupt	staghelm
 hoch	tall up
 hochschreiter	tallstrider
 hockend	perched
+hof	courtyard
 hofnarr	jester
 hohl	cupped
-hohle	cave
+hohle	cave cavern
 hohnisch	sneering
 hollenfeuer	hellfire
 hollisch	infernal
@@ -1295,6 +1339,7 @@ hund	dog hound
 hundemarke	dogtags
 hurrikan	hurricane
 hut	hat
+hutte	hut
 hyane	hyena
 hypnose	hypnosis
 igel	hedgehog
@@ -1302,11 +1347,14 @@ infektion	infection
 ingenieur	engineer
 ingenieurskunst	engineering tinkering
 injektor	injector
+innenhof	courtyard
+innenraum	interior
 innereien	entrails guts
 inschrift	inscription
 insekt	bug insect
 insekten	bug insect
 insel	island
+insignie	insignia
 instanz	dungeon
 irden	earthen
 irokese	mohawk
@@ -1353,11 +1401,13 @@ kampfer	fighters
 kampffisch	betta
 kampfrausch	bloodlust
 kampfstab	quarterstaff
+kanarienvogel	canary
 kaninchen	rabbit
 kanister	canister
 kanone	cannon
 kanonen	cannon
 kanonenkugel	cannonball
+kapitane	captains
 kapitulation	surrender
 kappe	cap
 kappen	cap
@@ -1388,6 +1438,7 @@ katze	cat feline kitty
 katzenartig	feline
 kauernd	crouching
 kaulquappe	tadpole
+kaverne	cavern
 kaviar	caviar
 kegel	cone
 kegelformig	conical
@@ -1419,6 +1470,7 @@ kieferzangen	mandibles
 kiemen	gills
 kiesel	pebble
 kind	child
+kinder	children
 kino	cinema
 kirsche	cherry
 kirschen	cherry
@@ -1473,7 +1525,7 @@ knospen	bud
 knoten	knot node
 knuppel	club cudgel
 knurren	growl
-knurrend	snarling
+knurrend	growling snarling
 ko	knockout
 kobra	cobra
 koch	chef cook
@@ -1501,6 +1553,7 @@ konigin	queen
 koniglich	royal
 konigtum	royalty
 konstrukt	construct
+kontinent	continent
 kontrolle	control
 kontur	outline
 konzentration	focus
@@ -1596,6 +1649,7 @@ kurzbogen	shortbow
 kurzschwert	shortsword
 kuscheltier	plushie
 kuss	kiss
+kuste	coast
 labor	laboratory
 labyrinth	maze
 lach	salmon
@@ -1610,7 +1664,8 @@ lama	llama
 lampe	lamp
 landhai	landshark
 landmine	mine
-landschaft	landscape
+landschaft	landscape terrain
+landwirtschaft	farming
 lang	long
 langbogen	longbow
 langlich	elongated
@@ -1679,6 +1734,8 @@ locke	curl
 lockmittel	lure
 loffel	spoon
 lokomotive	locomotive
+lorbeer	laurel
+lorbeerkranz	laurel
 lowe	lion
 lowenzahn	dandelion
 luch	lynx
@@ -1714,6 +1771,7 @@ marionette	puppet
 markiert	marked
 markise	awning
 marktstand	stall
+marsch	marsh
 maschine	engine machine
 maschinen	machinery
 maschinerie	machinery
@@ -1721,6 +1779,7 @@ maske	mask
 masken	mask
 maskenball	masquerade
 maskerade	masquerade
+masten	masts
 mathematik	math
 matte	mat
 mau	mouse
@@ -1755,6 +1814,8 @@ milchshake	milkshake
 minenarbeiter	miner
 minotauru	minotaur
 missmut	frown
+mistel	mistletoe
+mistelzweig	mistletoe
 mitra	miter
 mixtur	concoction
 mobel	furniture
@@ -1768,6 +1829,7 @@ mondgleve	moonglaive
 mondkin	moonkin
 mondlicht	lunar moonlight
 monokel	monocle
+monstrositat	abomination
 moo	moss
 morgen	morning
 morgendammerung	dawn
@@ -1795,6 +1857,7 @@ musiker	musician
 muskel	muscle
 muskelkraft	brawn
 muskeln	muscle
+muskelspiel	flex
 muskete	musket
 muskulo	muscular
 muster	pattern
@@ -1824,14 +1887,16 @@ nahen	sewing
 nahrung	food
 naht	stitching
 nahte	seams stitches
+narben	scars
 narr	jester
 nase	nose
 nasenschutz	nasal
 nashorn	rhino
 natur	nature
 nautisch	nautical
-nebel	haze mist
+nebel	fog haze mist
 nebenhand	offhand
+nekromant	necromancer
 nekrotisch	necrotic
 nerubier	nerubian
 nerubisch	nerubian
@@ -1847,6 +1912,7 @@ nilpferd	hippo hippopotamus
 nimbu	halo
 nische	alcove
 norden	north
+nordlicht	aurora
 noten	note
 notiz	note
 notizen	note
@@ -1880,12 +1946,14 @@ organe	organ
 organisch	organic
 ork	orc
 orkan	hurricane
+ortschaft	town
 ostern	easter
 ozean	ocean
 paar	pair
 packung	pack
 pagode	pagoda
 paket	pack package parcel
+palast	palace
 paneel	panel
 panik	panic
 pantoffel	slipper
@@ -1905,11 +1973,12 @@ partikel	particles
 pastete	pie
 pastinake	parsnip
 patronengurt	bandolier
+pavillon	gazebo
 peitsche	whip
 peitschenschwanz	whiptail
 pelikanaal	gulper
 pelz	fur pelt
-pelzig	fuzzy
+pelzig	furry fuzzy
 pentagramm	pentagram
 peperoni	jalapeno
 pergament	parchment vellum
@@ -1941,6 +2010,7 @@ pfote	paw
 pfoten	paw
 pfotenabdruck	pawprint
 pfutze	puddle
+pharao	pharaoh
 phiole	phial vial
 phonix	phoenix
 picknick	picnic
@@ -1970,6 +2040,7 @@ plusch	plush
 pluschtier	plushie
 pokal	goblet
 pol	pole
+polarlicht	aurora
 polieren	polishing
 poliert	polished
 polster	pad
@@ -2031,6 +2102,7 @@ ranken	tendril vine
 rasend	berserk
 raserei	frenzy
 rasiermesser	razor
+rat	council
 rationen	rations
 ratsel	mystery puzzle
 ratte	rat
@@ -2078,6 +2150,7 @@ reittier	mount
 relikt	relic
 rennen	racing
 rennfahrer	racer
+rentier	reindeer
 reparieren	mend
 reptil	reptile
 ressource	resource
@@ -2109,6 +2182,7 @@ rochen	manta ray
 rock	skirt
 rogen	roe
 roh	raw
+rohl	brute
 rohr	pipe
 rohre	pipe tube
 rohren	tube
@@ -2177,6 +2251,7 @@ saubern	purge
 saule	column pillar
 saulen	pillar
 saure	acid caustic
+savanne	savanna
 schabe	roach
 schabernack	prank
 schach	chess
@@ -2217,9 +2292,11 @@ scherben	shard
 schere	pincer scissors shears
 scheren	pincer
 scherz	joke
+scheusal	abomination
 schichten	layers
 schiefer	shale slate
 schiene	splint
+schienen	rails
 schiessen	shooting
 schiesspulver	gunpowder
 schiff	ship
@@ -2227,6 +2304,7 @@ schiffsrumpf	hull
 schild	shield sign
 schilde	shield
 schildkrote	tortoise turtle
+schildwache	sentinel
 schimare	chimera
 schimmernd	shimmering
 schinken	ham
@@ -2238,6 +2316,7 @@ schlafer	sleeper
 schlafsack	bedroll
 schlag	blow hit punch slam strike
 schlagel	mallet
+schlager	brute
 schlaghammer	maul
 schlagr	knuckles
 schlagstock	baton
@@ -2312,6 +2391,7 @@ schnitzerei	carving
 schnorkel	scrollwork
 schnur	cord line string
 schnure	string
+schnurrbart	mustache
 schnurrhaare	whiskers
 schnursenkel	lace
 schock	shock
@@ -2398,6 +2478,7 @@ sech	six
 sechseck	hexagon
 sechsecke	hexagon
 sechseckig	hexagonal
+see	lake
 seefahrt	nautical
 seegewebe	seaweave
 seele	soul
@@ -2461,6 +2542,7 @@ sojabohne	soybean
 solitar	solitaire
 sommer	summer
 sonne	solar sun
+sonnenaufgang	sunrise
 sonnenblume	sunflower
 sonnenfinsterni	eclipse
 sonnenlicht	sunlight
@@ -2530,12 +2612,13 @@ spurensuche	tracking
 stab	baton quarterstaff rod staff stave
 stabilisator	stabilizer
 stachel	spike stinger
-stacheleber	quillboar
+stacheleber	quilboar quillboar
 stachelig	barbed spiked spiky
 stacheln	quill spike spine
 stachelrochen	stingray
 stachelschwein	porcupine
-stadt	city
+stadt	city town
+stadtsilhouette	skyline
 stahl	steel
 stalaktit	stalactite
 stampfen	stomp
@@ -2602,7 +2685,7 @@ strahl	beam jet ray
 strahlen	beam radiance ray
 strahlend	radiant
 strahler	emitter
-strand	beach
+strand	beach shore
 strang	strand
 strange	strand
 streich	prank
@@ -2617,6 +2700,7 @@ streusel	sprinkles
 stroh	straw
 strom	electricity stream
 strudel	vortex
+struktur	structure
 stucke	pieces
 studentenblumen	marigolds
 stufe	level
@@ -2631,7 +2715,7 @@ suchscheinwerfer	searchlight
 suff	booze
 sukkubu	succubus
 sulze	aspic
-sumpf	swamp
+sumpf	marsh swamp
 suppe	chowder soup
 surfbrett	surfboard
 suss	cute sweet
@@ -2645,6 +2729,7 @@ tafeln	tablet
 tagebuch	journal
 tageslicht	daylight
 taille	waist
+tal	valley
 tang	kelp
 tanne	pine
 tannenzapfen	pinecone
@@ -2673,7 +2758,7 @@ tee	tea
 teekanne	teapot
 teer	tar
 teeservice	teaset
-teich	pool
+teich	pond pool
 teig	dough
 teigtasche	dumpling
 teigtaschen	dumpling
@@ -2719,14 +2804,17 @@ torbogen	archway
 tortchen	tart
 torte	cake
 tortollaner	tortollan
+tot	dead
+tote	dead
 toten	kill slay
+totenbeschworer	necromancer
 totenkopf	skull
 totenkopfe	skull
 totung	kill
 toxisch	toxic
 trager	carrier
 tran	blubber
-trane	teardrop
+trane	tear teardrop
 trank	draught drink potion
 tranke	potion
 trauben	grapes
@@ -2736,7 +2824,7 @@ treffer	hit
 treibsand	quicksand
 trenchcoat	trench
 trennwand	partition
-tresor	strongbox
+tresor	strongbox vault
 trichter	funnel
 trieb	shoot
 triebe	shoots
@@ -2752,11 +2840,13 @@ tropfchen	droplet
 tropfen	drip drop teardrop
 tropfend	dripping
 trophae	trophy
+tropisch	tropical
 truhe	chest coffer lockbox
 trummer	debris
 truthahn	turkey
 tukan	toucan
 tulle	spout
+tumpel	pond
 tunika	tunic
 tur	door
 turki	cyan teal turquoise
@@ -2764,11 +2854,13 @@ turm	rook tower
 turme	tower
 turmspitze	spire
 turmspitzen	spire
+turoffnung	doorway
 u	submarine
 uberfall	assault
 uberladen	overcharge
 uberladung	overcharge
 uberlappend	overlapping
+ufer	shore
 uhr	clock watch
 uhrwerk	clockwork
 umbra	umbral
@@ -2790,7 +2882,7 @@ ungeheuer	monster
 ungeschliffen	uncut
 ungesehen	unseen
 ungeziefer	vermin
-unheimlich	eldritch
+unheimlich	eldritch spooky
 unhold	fiend
 unscharfe	blur
 unsichtbar	invisible unseen
@@ -2799,6 +2891,7 @@ unterbrechen	interrupt
 unterbrechung	interrupt
 untergang	doom
 unterkunft	housing
+unterschlupf	hideout
 unterwasser	underwater
 untot	undead
 uralt	ancient
@@ -2836,6 +2929,7 @@ verly	dungeon
 vermogen	wealth
 verpackung	wrapper wrapping
 verrotten	rot
+versammlung	council
 verschlossen	locked
 verschlungen	entwined
 verschluss	latch
@@ -2845,7 +2939,7 @@ verseucht	diseased
 verspotten	taunt
 verstand	mind
 verstarker	amplifier
-versteck	cache
+versteck	cache hideout
 versteckt	hidden
 versteinerung	fossil
 verstricken	entangle
@@ -2864,7 +2958,9 @@ verzerrung	warp
 verziert	decorated ornate
 verzierung	ornament
 vielfalt	variety
+vielfrass	wolverine
 vier	four
+villa	mansion
 violett	purple
 vipernfisch	viperfish
 visier	faceguard visor
@@ -2890,7 +2986,8 @@ wabe	honeycomb
 wach	wax
 wache	guard
 wachstum	growth
-wachter	guard guardian
+wachter	guard guardian sentinel
+wachturm	watchtower
 waffe	weapon
 waffel	waffle
 waffen	armament weapon
@@ -2912,6 +3009,7 @@ wappenrock	tabard
 warzen	warts
 waschbar	raccoon
 wasser	water
+wasserfall	waterfall
 wasserkessel	kettle
 wassermelone	watermelon
 wasserschlauch	waterskin
@@ -2920,6 +3018,7 @@ wasserspeier	gargoyle
 weben	weave weaving
 weg	path
 weiblich	female
+weide	meadow
 weihnachten	christmas
 weihnachtsmann	santa
 weihrauch	incense
@@ -2955,6 +3054,7 @@ wiederbelebung	resurrection
 wiedergeburt	rebirth
 wiederherstellen	recover restore
 wiege	cradle
+wiese	grassland meadow
 wiesel	weasel
 wikinger	viking
 wild	fierce
@@ -2980,6 +3080,7 @@ witz	joke
 wolke	cloud
 wolken	cloud
 wolle	wool
+wrack	wreck
 wucherwurzeln	entangle
 wunde	wound
 wundverband	dressing
@@ -3005,6 +3106,8 @@ zahler	counter
 zahmer	tamer
 zahn	tooth
 zahne	tooth
+zahnefletschend	toothy
+zahnig	toothy
 zahnrad	cog cogwheel gear
 zahnrader	cog gear
 zange	pincer pliers tongs
@@ -3017,6 +3120,7 @@ zauberkunst	spellcraft
 zauberstab	wand
 zauberunterbrechung	counterspell
 zaumzeug	bridle harness
+zaun	fence
 zecke	tick
 zeh	toe
 zehen	toe
@@ -3058,6 +3162,7 @@ zinken	prongs
 zinn	tin
 zitrone	lemon
 zitru	citrus
+zopfe	braids
 zorn	rage
 zornig	angry
 zucker	sugar
@@ -3089,16 +3194,19 @@ zweihandschwert	greatsword
 zweisitzer	loveseat
 zweispitz	bicorne
 zwerg	dwarf
+zwergisch	dwarven
 zwiebel	bulb onion
 zwiebeln	bulb
 zwill	twin
 zwinge	clamp
 zyklon	cyclone
+zyklop	cyclops
 zyklu	cycle
 zylinder	cylinder tophat
 ]=],
   tagNames = [=[
 a	ein
+abomination	monstrosität
 ace	ass
 achievement	erfolg
 acid	säure
@@ -3111,6 +3219,8 @@ airship	luftschiff
 albatross	albatros
 alchemy	alchemie
 alcove	nische
+alembic	destillierkolben
+alien	außerirdischer
 all	alle
 alliance	allianz
 alloy	legierung
@@ -3149,6 +3259,7 @@ arch	bogen
 arched	gewölbt
 archer	bogenschütze
 archery	bogenschießen
+architecture	architektur
 archway	torbogen
 arctic	arktis
 armadillo	gürteltier
@@ -3163,6 +3274,7 @@ aspects	aspekte
 aspic	aspik
 assassin	assassine
 asteroids	asteroiden
+aurora	polarlicht
 automaton	automat
 autumn	herbst
 award	auszeichnung
@@ -3301,6 +3413,7 @@ bracelet	armband
 bracer	armschiene
 bracket	klammer
 braided	geflochten
+braids	zöpfe
 brain	gehirn
 bramble	dornbusch
 branch	ast
@@ -3316,6 +3429,7 @@ breast	brust
 breastplate	brustplatte
 breath	atem
 brew	gebräu
+brewery	brauerei
 brewfest	braufest
 brewing	brauen
 bridge	brücke
@@ -3332,6 +3446,7 @@ broth	brühe
 brown	braun
 brunette	brünett
 brush	pinsel
+brute	rohling
 bubble	blase
 bubbling	blubbernd
 bucket	eimer
@@ -3375,6 +3490,7 @@ camouflage	tarnung
 camp	lager
 campfire	lagerfeuer
 can	gießkanne
+canary	kanarienvogel
 cancel	abbrechen
 candle	kerze
 candy	süßigkeit
@@ -3388,6 +3504,7 @@ canyon	schlucht
 cap	mütze
 capacitor	kondensator
 cape	umhang
+captains	kapitäne
 captured	gefangen
 caramel	karamell
 carapace	panzer
@@ -3401,6 +3518,7 @@ cart	karren
 carved	geschnitzt
 carving	schnitzerei
 case	etui
+cash	bargeld
 casing	hülle
 casino	kasino
 cask	fass
@@ -3412,6 +3530,7 @@ caterpillar	raupe
 catfish	wels
 cauldron	kessel
 cave	höhle
+cavern	höhle
 caviar	kaviar
 celebration	feier
 celestial	himmlisch
@@ -3434,6 +3553,7 @@ charging	ansturm
 charm	zauber
 checkered	kariert
 checkers	dame
+checkmark	häkchen
 cheese	käse
 chef	koch
 cherry	kirsche
@@ -3445,6 +3565,7 @@ chevron	winkel
 chick	küken
 chicken	huhn
 child	kind
+children	kinder
 chime	windspiel
 chimera	schimäre
 chisel	meißel
@@ -3489,6 +3610,7 @@ clover	klee
 clownfish	clownfisch
 club	keule
 cluster	haufen
+coast	küste
 coat	mantel
 cobra	kobra
 cockroach	kakerlake
@@ -3520,6 +3642,7 @@ conical	kegelförmig
 constellation	sternbild
 construct	konstrukt
 container	behälter
+continent	kontinent
 contract	vertrag
 contraption	apparat
 control	kontrolle
@@ -3542,6 +3665,8 @@ corset	korsett
 cosmic	kosmisch
 costume	kostüm
 couch	sofa
+council	rat
+courtyard	innenhof
 cover	abdeckung
 cow	kuh
 cowl	kapuze
@@ -3592,6 +3717,7 @@ cube	würfel
 cuff	manschette
 cuirass	kürass
 cup	becher
+cupid	amor
 cupped	hohl
 curds	quark
 curl	locke
@@ -3610,6 +3736,7 @@ cutting	schneiden
 cyan	türkis
 cycle	kreislauf
 cyclone	zyklon
+cyclops	zyklop
 cylinder	zylinder
 dagger	dolch
 daisy	gänseblümchen
@@ -3620,6 +3747,7 @@ dark	dunkel
 darkmoon	dunkelmond
 darkness	dunkelheit
 dash	sprint
+dead	tot
 death	tod
 debris	trümmer
 decapitate	enthaupten
@@ -3668,6 +3796,7 @@ dominate	beherrschen
 donkey	esel
 doomguard	verdammniswache
 door	tür
+doorway	türöffnung
 dots	punkte
 double	doppelt
 dough	teig
@@ -3675,6 +3804,7 @@ doughnut	donut
 dragon	drache
 dragonfly	libelle
 dragonhawk	drachenfalke
+dragonkin	drachkin
 drain	entziehen
 drape	umhang
 drawer	schublade
@@ -3700,9 +3830,11 @@ duckling	entenküken
 dueling	duell
 dumbbell	hantel
 dumpling	teigtasche
+dunes	dünen
 dungeon	verlies
 dust	staub
 dwarf	zwerg
+dwarven	zwergisch
 dye	farbstoff
 dynamite	dynamit
 eagle	adler
@@ -3717,6 +3849,7 @@ eclipse	finsternis
 eel	aal
 egg	ei
 eight	acht
+elder	ältester
 eldritch	unheimlich
 electric	elektrisch
 electricity	elektrizität
@@ -3749,6 +3882,7 @@ etched	geätzt
 ether	äther
 ethereal	ätherisch
 evil	böse
+exclamation	ausrufezeichen
 explorer	forscher
 explosive	explosiv
 eye	auge
@@ -3767,6 +3901,7 @@ falling	fallend
 fan	fächer
 fang	fangzahn
 farm	bauernhof
+farming	landwirtschaft
 fat	fett
 fawn	rehkitz
 feast	festmahl
@@ -3777,12 +3912,14 @@ felsaber	teufelssäbler
 felt	filz
 female	weiblich
 femur	oberschenkelknochen
+fence	zaun
 fern	farn
 ferret	frettchen
 fertilizer	dünger
 festive	festlich
 fetish	fetisch
 fibers	fasern
+field	feld
 fiend	unhold
 fierce	wild
 fiery	feurig
@@ -3807,6 +3944,7 @@ firstaid	verbandskasten
 fish	fisch
 fishbone	fischgräte
 fishcake	fischfrikadelle
+fisherman	fischer
 fishing	angeln
 fissure	spalte
 fist	faust
@@ -3825,7 +3963,7 @@ flat	flach
 flatbread	fladenbrot
 flesh	fleisch
 fletching	befiederung
-fleur	lilie
+flex	anspannen
 flexed	angespannt
 flexing	anspannen
 flight	flug
@@ -3833,6 +3971,7 @@ flintlock	steinschlossgewehr
 float	schwimmer
 floating	schwebend
 flock	herde
+floor	boden
 flour	mehl
 flower	blume
 flowerpot	blumentopf
@@ -3846,6 +3985,7 @@ flying	fliegend
 flytrap	venusfliegenfalle
 foal	fohlen
 foam	schaum
+fog	nebel
 fold	falte
 folded	gefaltet
 folding	faltbar
@@ -3860,6 +4000,7 @@ fork	gabel
 forked	gegabelt
 forsaken	verlassene
 fortitude	seelenstärke
+fortress	festung
 fortune	glück
 fountain	brunnen
 four	vier
@@ -3884,6 +4025,7 @@ funnel	trichter
 fur	fell
 furnace	ofen
 furniture	möbel
+furry	pelzig
 fuse	zündschnur
 fuzzy	flauschig
 gadget	gerät
@@ -3902,12 +4044,14 @@ gate	tor
 gateway	portal
 gauge	messgerät
 gauntlet	handschuh
+gazebo	pavillon
 gear	ausrüstung
 gem	edelstein
 gemstone	edelstein
 genetics	genetik
 geometric	geometrisch
 gesture	geste
+geyser	geysir
 ghost	geist
 ghostly	geisterhaft
 ghoul	ghul
@@ -3944,6 +4088,7 @@ goldfish	goldfisch
 gondola	gondel
 goo	schleim
 gore	blut
+gothic	gotisch
 gourd	kürbis
 gown	gewand
 grain	getreide
@@ -3952,6 +4097,7 @@ grappling	enterhaken
 grasp	griff
 grasping	greifend
 grass	gras
+grassland	grasland
 grave	grab
 gravestone	grabstein
 graveyard	friedhof
@@ -3972,6 +4118,7 @@ grip	griff
 ground	boden
 group	gruppe
 growl	knurren
+growling	knurrend
 grub	made
 gruntling	grunzling
 gryphon	greif
@@ -3995,6 +4142,7 @@ ham	schinken
 handed	einhändig
 handguard	handschutz
 handle	griff
+handshake	händedruck
 hanging	hängend
 happy	glücklich
 harbor	hafen
@@ -4023,6 +4171,7 @@ healing	heilung
 health	gesundheit
 heap	haufen
 heart	herz
+hearth	herd
 hearthstone	ruhestein
 heavy	schwer
 hedgehog	igel
@@ -4040,6 +4189,7 @@ hex	verhexen
 hexagon	sechseck
 hexagonal	sechseckig
 hide	haut
+hideout	versteck
 hill	hügel
 hilt	heft
 hippo	nilpferd
@@ -4051,6 +4201,7 @@ hoe	hacke
 hold	halten
 holding	haltend
 hole	loch
+holiday	feiertag
 holly	stechpalme
 hologram	hologramm
 holy	heilig
@@ -4084,9 +4235,11 @@ hunter	jäger
 hunting	jagd
 huntress	jägerin
 husk	hülle
+hut	hütte
 hyena	hyäne
 hypnosis	hypnose
 ice	eis
+iceberg	eisberg
 icicles	eiszapfen
 icing	zuckerguss
 icy	eisig
@@ -4104,7 +4257,9 @@ ink	tinte
 inkwell	tintenfass
 inscription	inschrift
 insect	insekt
+insignia	abzeichen
 intercession	fürsprache
+interior	innenraum
 intestine	darm
 iron	eisen
 island	insel
@@ -4130,7 +4285,9 @@ joint	gelenk
 jug	krug
 juggernaut	koloss
 jump	sprung
+jungle	dschungel
 junk	schrott
+justice	gerechtigkeit
 kale	grünkohl
 keg	fass
 kelp	seetang
@@ -4142,6 +4299,7 @@ keyhole	schlüsselloch
 keyring	schlüsselring
 keystone	schlussstein
 kick	tritt
+kiln	brennofen
 king	könig
 kiss	kuss
 kit	set
@@ -4160,7 +4318,9 @@ laboratory	labor
 lace	spitze
 ladder	leiter
 ladle	schöpfkelle
+lady	dame
 ladybug	marienkäfer
+lake	see
 lamp	lampe
 lance	lanze
 landscape	landschaft
@@ -4173,6 +4333,7 @@ latch	riegel
 lattice	gitter
 launch	start
 launcher	werfer
+laurel	lorbeer
 layered	geschichtet
 layers	schichten
 leaden	bleiern
@@ -4225,6 +4386,7 @@ lollipop	lutscher
 long	lang
 looking	schauend
 loop	schleife
+lord	fürst
 louse	laus
 love	liebe
 loveseat	zweisitzer
@@ -4258,6 +4420,7 @@ manacles	fesseln
 mandibles	kiefer
 mandrake	alraune
 mane	mähne
+mansion	herrenhaus
 mantis	gottesanbeterin
 mantle	mantel
 map	karte
@@ -4266,8 +4429,10 @@ marigolds	ringelblumen
 mark	mal
 marmoset	krallenaffe
 maroon	kastanienbraun
+marsh	marsch
 mask	maske
 masquerade	maskerade
+masts	masten
 mat	matte
 matchbook	streichholzbrief
 matchbox	streichholzschachtel
@@ -4276,6 +4441,7 @@ math	mathematik
 maul	schlaghammer
 maw	rachen
 maze	labyrinth
+meadow	wiese
 meal	mahlzeit
 meat	fleisch
 mechanical	mechanisch
@@ -4303,6 +4469,7 @@ minotaur	minotaurus
 mirror	spiegel
 missile	rakete
 mist	nebel
+mistletoe	mistel
 miter	mitra
 mittens	fäustlinge
 mitts	fäustlinge
@@ -4312,6 +4479,7 @@ molasses	melasse
 mold	gussform
 mole	maulwurf
 molten	geschmolzen
+money	geld
 monk	mönch
 monkey	affe
 monocle	monokel
@@ -4344,6 +4512,7 @@ musician	musiker
 musket	muskete
 muskox	moschusochse
 mussel	muschel
+mustache	schnurrbart
 muzzle	mündung
 mystic	mystiker
 nails	nägel
@@ -4353,6 +4522,7 @@ nautical	nautisch
 neck	hals
 neckerchief	halstuch
 necklace	halskette
+necromancer	nekromant
 necrotic	nekrotisch
 needle	nadel
 nerubian	nerubisch
@@ -4413,6 +4583,7 @@ pail	eimer
 paint	farbe
 paintbrush	pinsel
 pair	paar
+palace	palast
 pale	blass
 palm	handfläche
 pan	pfanne
@@ -4467,6 +4638,7 @@ perfume	parfüm
 pestle	stößel
 pet	begleiter
 petal	blütenblatt
+pharaoh	pharao
 phoenix	phönix
 pick	spitzhacke
 pickaxe	spitzhacke
@@ -4533,6 +4705,7 @@ polishing	polieren
 polymorph	verwandlung
 pomegranate	granatapfel
 pompom	bommel
+pond	teich
 pool	teich
 popper	knallkörper
 poppy	mohn
@@ -4591,6 +4764,7 @@ pyramid	pyramide
 queen	königin
 question	frage
 quicksand	treibsand
+quilboar	stacheleber
 quill	feder
 quillboar	stacheleber
 quilted	gesteppt
@@ -4607,6 +4781,7 @@ radish	radieschen
 raft	floß
 rage	wut
 ragged	zerlumpt
+rails	schienen
 rain	regen
 rainbow	regenbogen
 raised	erhoben
@@ -4630,6 +4805,7 @@ red	rot
 reel	rolle
 reflect	reflektieren
 reflection	spiegelung
+reindeer	rentier
 reins	zügel
 relic	relikt
 remote	fernbedienung
@@ -4646,6 +4822,7 @@ rice	reis
 rider	reiter
 ridged	gerillt
 ridges	grate
+riding	reiten
 rifle	gewehr
 rift	riss
 rim	rand
@@ -4722,6 +4899,7 @@ sash	schärpe
 satchel	umhängetasche
 sauce	soße
 sausage	wurst
+savanna	savanne
 saw	säge
 sawblade	sägeblatt
 scale	schuppe
@@ -4731,6 +4909,7 @@ scarab	skarabäus
 scarecrow	vogelscheuche
 scared	ängstlich
 scarf	schal
+scars	narben
 scepter	zepter
 schematic	schaltplan
 scimitar	krummsäbel
@@ -4768,6 +4947,7 @@ seedling	setzling
 seeing	sehen
 seesaw	wippe
 segmented	segmentiert
+sentinel	schildwache
 serpent	schlange
 serrated	gezackt
 setting	fassung
@@ -4807,6 +4987,7 @@ shoe	schuh
 shoot	spross
 shooting	schießen
 shoots	triebe
+shore	ufer
 short	kurz
 shortsword	kurzschwert
 shot	schuss
@@ -4940,6 +5121,7 @@ splint	schiene
 splinter	splitter
 split	gespalten
 splitting	spaltend
+spooky	gruselig
 spool	spule
 spoon	löffel
 spotlight	scheinwerfer
@@ -4963,6 +5145,7 @@ stabilizer	stabilisator
 stack	stapel
 staff	stab
 stag	hirsch
+staghelm	hirschhaupt
 stalactite	stalaktit
 stalk	stängel
 stalker	pirscher
@@ -4984,6 +5167,7 @@ stem	stiel
 stew	eintopf
 stick	stock
 sticky	klebrig
+still	destille
 stinger	stachel
 stingray	stachelrochen
 stirfry	pfannengericht
@@ -5013,6 +5197,7 @@ string	schnur
 strip	streifen
 stripe	streifen
 striped	gestreift
+structure	bauwerk
 stub	stummel
 stud	niete
 studded	genietet
@@ -5032,6 +5217,7 @@ sunburst	sonnenstrahlen
 sundial	sonnenuhr
 sunflower	sonnenblume
 sunlight	sonnenlicht
+sunrise	sonnenaufgang
 sunset	sonnenuntergang
 supplies	vorräte
 surfboard	surfbrett
@@ -5088,6 +5274,7 @@ tattered	zerfetzt
 tea	tee
 teal	blaugrün
 teapot	teekanne
+tear	träne
 teardrop	träne
 teaset	teeservice
 tech	technik
@@ -5099,10 +5286,10 @@ tendon	sehne
 tendril	ranke
 tent	zelt
 tentacle	tentakel
+terrain	gelände
 terrorguard	schreckenswache
 texture	textur
 thin	dünn
-thirty	dreißig
 thistle	distel
 thorn	dorn
 thread	faden
@@ -5111,6 +5298,7 @@ throne	thron
 throw	werfen
 throwing	wurf
 thrown	geworfen
+thumbs	daumen
 thumbtack	reißzwecke
 thunder	donner
 thunderstruck	blitzschlag
@@ -5130,6 +5318,7 @@ toad	kröte
 toadstool	giftpilz
 toe	zeh
 tomato	tomate
+tomb	grab
 tombstone	grabstein
 tome	foliant
 tongs	zange
@@ -5137,6 +5326,7 @@ tongue	zunge
 tool	werkzeug
 toolbox	werkzeugkasten
 tooth	zahn
+toothy	zahnig
 top	oberteil
 topaz	topas
 tophat	zylinder
@@ -5149,6 +5339,7 @@ tortollan	tortollaner
 toucan	tukan
 touch	berührung
 tower	turm
+town	stadt
 toy	spielzeug
 tracking	spurensuche
 tracks	spuren
@@ -5171,6 +5362,7 @@ trim	besatz
 trinket	schmuckstück
 triple	dreifach
 trophy	trophäe
+tropical	tropisch
 trousers	hose
 trout	forelle
 trowel	kelle
@@ -5204,11 +5396,13 @@ upward	aufwärts
 urn	urne
 valkyr	walküre
 valkyrie	walküre
+valley	tal
 vambrace	armschiene
 vampire	vampir
 vanilla	vanille
 vapor	dampf
 variety	vielfalt
+vault	gewölbe
 vegetable	gemüse
 vehicle	fahrzeug
 vein	ader
@@ -5222,6 +5416,7 @@ vessel	gefäß
 vest	weste
 vial	phiole
 viking	wikinger
+village	dorf
 vine	ranke
 viperfish	vipernfisch
 visor	visier
@@ -5251,7 +5446,9 @@ warrior	krieger
 warts	warzen
 wasp	wespe
 watch	uhr
+watchtower	wachturm
 water	wasser
+waterfall	wasserfall
 watering	gießen
 watermelon	wassermelone
 waterskin	wasserschlauch
@@ -5294,6 +5491,7 @@ wisdom	weisheit
 wisp	irrlicht
 witch	hexe
 wizard	magier
+wolverine	vielfraß
 woman	frau
 wood	holz
 wooden	hölzern
@@ -5310,6 +5508,7 @@ wrapped	umwickelt
 wrapper	verpackung
 wrapping	verpackung
 wreath	kranz
+wreck	wrack
 wrench	schraubenschlüssel
 wrinkled	faltig
 wrist	handgelenk
