@@ -301,6 +301,10 @@ function Catalog.Parse(raw)
     local id = ids[row]
     key[row], texture[row], byKey[id] = id, id, row
   end
+  -- Files left out for showing the same picture as a row resolve to that row.
+  for twin, id in pairs(raw.twins or {}) do
+    byKey[twin] = byKey[id]
+  end
   index.count, index.dataCount = #ids, #ids
   addTags(index)
   index.tagCategory = tagCategories(index)

@@ -49,7 +49,7 @@ Downloads are cached in `.cache/wago/`. Tables of systems a client doesn't have 
 
 - Every `Interface\Icons` file, plus item and spell icons the client has no file name for (`unnamed_icon_ids` in `scripts/common.py`; the pickers list those by file ID, except housing decor).
 - Blizzard's pickers list only the files named like `PICKER_NAME` and the unnamed ones, but the game accepts any icon. Every picker shows all data icons after its own list (`Catalog.AllRows`).
-- A file showing the same picture as a listed icon, or as one with a lower file ID, is left out (`without_duplicates`, from the picture hashes `build_colors.py` writes to `.cache/icon_pictures.json`).
+- A file showing the same picture as a listed icon, or as one with a lower file ID, is left out (`picture_twins`, from the picture hashes `build_colors.py` writes to `.cache/icon_pictures.json`). Its file name words go to the icon kept in its place, and the data's `twins` map makes its file ID find that icon (`Catalog.Parse`).
 - Per client, only icons its install can read are kept (not encrypted, unreleased or missing from its files), which `extract_icons.py` lists in `.cache/readable_icons.json`. The game can't tell them apart: `SetTexture` returns true for them too.
 
 ### File format

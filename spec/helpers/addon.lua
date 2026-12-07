@@ -114,7 +114,7 @@ M.COLOR_LAB = COLOR_LAB
 
 -- Builds a tiny IconicData table in the column format of scripts/build_data.py. Rows: { id, file,
 -- names = {...}, desc, tags = "wolf beast", sources = "IS", classMask = "4", categories = "2:7 4:1", professions = "185",
--- spells = "1130", colors = "green:62 red:18 35/-9/7:20" }; each color becomes a dominant color with that weight, at a named
+-- spells = "1130", twins = "135275", colors = "green:62 red:18 35/-9/7:20" }; each color becomes a dominant color with that weight, at a named
 -- reference shade or at the given OKLab (x100).
 function M.fakeData(ns, rows)
   fileIds = {}
@@ -129,6 +129,7 @@ function M.fakeData(ns, rows)
     professions = {},
     spells = {},
   }
+  local twins = {}
   local colors = {}
   for _, r in ipairs(rows) do
     if r.colors then
@@ -155,6 +156,9 @@ function M.fakeData(ns, rows)
     icons.categories[row] = list(r.categories, category)
     icons.professions[row] = list(r.professions, tonumber)
     icons.spells[row] = list(r.spells, tonumber)
+    for twin in (r.twins or ""):gmatch("%d+") do
+      twins[tonumber(twin)] = icons.id[row]
+    end
     if next(colors) then
       for k = 1, 4 do
         colors["l" .. k][row], colors["a" .. k][row], colors["b" .. k][row], colors["w" .. k][row] = 0, 0, 0, 0
@@ -181,6 +185,7 @@ function M.fakeData(ns, rows)
     classes = "3\tHunter\n8\tMage\n",
     itemClasses = "0\tConsumable\n2\tWeapon\n2:7\tOne-Handed Swords\n4\tArmor\n4:6\tShields\n",
     professions = "185\tCooking\n",
+    twins = twins,
     icons = icons,
   }
 end

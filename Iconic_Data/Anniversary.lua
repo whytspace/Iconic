@@ -138,6 +138,7 @@ IconicData = {
 393	Skinning	136235
 755	Jewelcrafting
 ]=],
+  twins = {},
   icons = {
     id = {
 132089,

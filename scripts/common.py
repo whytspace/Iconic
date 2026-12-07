@@ -60,9 +60,9 @@ def unnamed_icon_ids(tables, named):
     return {i for i in used if i and i not in named}
 
 
-def without_duplicates(ids, names):
-    """`ids` without the icons whose picture an icon Blizzard's pickers list, or one with a lower file ID, shows too.
-    `names` maps file IDs to file names; icons without one are listed by the pickers."""
+def picture_twins(ids, names):
+    """Twin -> kept file ID for the icons of `ids` whose picture an icon Blizzard's pickers list, or one with a lower
+    file ID, shows too. `names` maps file IDs to file names; icons without one are listed by the pickers."""
     if not os.path.exists(ICON_PICTURES):
         sys.exit(f"missing {ICON_PICTURES}; run scripts/build_colors.py first")
     with open(ICON_PICTURES, encoding="utf-8") as handle:
@@ -72,14 +72,20 @@ def without_duplicates(ids, names):
         name = names.get(file_id, "")
         return not name or PICKER_NAME.match(name)
 
-    kept, seen = set(), set()
+    twins, kept = {}, {}
     for file_id in sorted(ids, key=lambda i: (not listed(i), i)):
         picture = pictures.get(file_id)
         # Listed icons stay even as duplicates: the pickers show them anyway.
-        if listed(file_id) or picture is None or picture not in seen:
-            kept.add(file_id)
-            seen.add(picture)
-    return kept
+        if listed(file_id) or picture is None or picture not in kept:
+            kept.setdefault(picture, file_id)
+        else:
+            twins[file_id] = kept[picture]
+    return twins
+
+
+def without_duplicates(ids, names):
+    """`ids` without their picture twins (picture_twins)."""
+    return set(ids) - picture_twins(ids, names).keys()
 
 
 @functools.lru_cache

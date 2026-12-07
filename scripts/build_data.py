@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CACHE, ROOT, UNNAMED_BRANCHES, READABLE_ICONS, WAGO_CACHE, cached_icon_names, log, manifest_icons, unnamed_icon_ids, without_duplicates  # noqa: E402
+from common import CACHE, ROOT, UNNAMED_BRANCHES, READABLE_ICONS, WAGO_CACHE, cached_icon_names, log, manifest_icons, unnamed_icon_ids, picture_twins  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "Iconic_Data")
 
@@ -291,10 +291,15 @@ OPTIONAL_TABLES = {"Mount", "BattlePetSpecies", "CurrencyTypes", "Achievement"}
 
 
 class Icons(dict):
-    """File ID -> Icon of every picker icon."""
+    """File ID -> Icon of every picker icon. A picture twin's file ID finds the icon kept for it."""
+
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.twin_of = {}
 
     def at(self, file_id):
-        return self.get(num(file_id))
+        file_id = num(file_id)
+        return self.get(self.twin_of.get(file_id, file_id))
 
 
 def load_tables(branch, refresh, locale):
@@ -327,8 +332,15 @@ def picker_icons(tables, branch, stopwords):
             icons[file_id].tags = tags
     # Icons this client can't read (encrypted, unreleased or not among its files) show as missing textures.
     readable = load_readable(branch)
-    offered = without_duplicates({i for i in icons if i in readable}, own)
-    return Icons({file_id: icon for file_id, icon in icons.items() if file_id in offered})
+    candidates = {i for i in icons if i in readable}
+    twins = picture_twins(candidates, own)
+    kept = candidates - twins.keys()
+    offered = Icons({file_id: icon for file_id, icon in icons.items() if file_id in kept})
+    # A twin's file name and ID still find the icon kept in its place.
+    for twin, kept in sorted(twins.items()):
+        offered[kept].words += " " + icons[twin].words
+    offered.twin_of = twins
+    return offered
 
 
 def playable_classes(tables):
@@ -630,6 +642,8 @@ def write(flavor, build_version, branch, icons, classes, item_classes, professio
         out.write(f'  flavor = "{flavor}",\n')
         out.write(f'  build = "{build_version}",\n')
         write_lookups(out, classes, item_classes, professions)
+        # Twin file ID -> file ID of the icon with the same picture kept in its place (Catalog.Parse).
+        out.write("  twins = {" + ",".join(f"[{t}]={k}" for t, k in sorted(icons.twin_of.items())) + "},\n")
         # One column per field, one row per icon, read by Catalog.Parse without parsing.
         out.write("  icons = {\n")
         for name, values in columns.items():

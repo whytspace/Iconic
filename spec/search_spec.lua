@@ -43,7 +43,14 @@ describe("Search", function()
         spells = "1130",
       },
       { "236188", "ability_hunter_markedfordeath", names = { "Marked for Death" }, sources = "S", classMask = "4" },
-      { "135274", "inv_sword_04", names = { "Worn Shortsword", "Shadow Sword" }, sources = "I", categories = "2:7" },
+      {
+        "135274",
+        "inv_sword_04",
+        names = { "Worn Shortsword", "Shadow Sword" },
+        sources = "I",
+        categories = "2:7",
+        twins = "135275",
+      },
       { "132690", "inv_misc_bone_skull_01", names = { "Skull of Impending Doom" }, sources = "I", categories = "15:0" },
       { "1001", "inv_shirt_white_01", names = { "White Linen Shirt" }, sources = "I", categories = "4:0" },
       { "1002", "inv_misc_cape_01", names = { "Tattered Cape" }, sources = "I" },
@@ -155,6 +162,11 @@ describe("Search", function()
 
   it("finds an icon by its file ID", function()
     assert.are.same({ 135274 }, keys((find("135274")), 1))
+  end)
+
+  it("finds an icon by the file ID of a twin with the same picture", function()
+    assert.are.same({ 135274 }, keys((find("135275")), 1))
+    assert.equals(data.index.byKey[135274], data.index.byKey[135275])
   end)
 
   it("boosts icons the player can use", function()

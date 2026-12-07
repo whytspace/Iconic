@@ -477,6 +477,7 @@ local function run(index, rows, query, opts, loose)
   local synonyms = opts.synonyms or {}
   local usable = opts.usable
   local idQuery = tonumber(Search.Normalize(query))
+  local idRow = idQuery and index.byKey[idQuery]
 
   local vocabulary = loose and opts.vocabulary and opts.vocabulary() or nil
   local q = { variants = {}, catHits = {}, phrase = #tokens > 1 and (" " .. table.concat(tokens, " ") .. " ") or nil }
@@ -485,7 +486,7 @@ local function run(index, rows, query, opts, loose)
     q.catHits[i] = categoryHits(index.categoryWords, q.variants[i])
   end
 
-  local texts, ids, keys, spells, categories = index.text, index.id, index.key, index.spells, index.categories
+  local texts, keys, spells, categories = index.text, index.key, index.spells, index.categories
   local chips = opts.chips and #opts.chips > 0 and opts.chips or nil
   local bands = {}
   for i, chip in ipairs(chips or {}) do
@@ -497,7 +498,7 @@ local function run(index, rows, query, opts, loose)
     local colorPart = chips and Color.ChipScore(index, row, chips, bands)
     if chips and not colorPart then
       score = 0
-    elseif idQuery and ids[row] == idQuery then
+    elseif idRow == row then
       score = SCORE_ID
     elseif #tokens == 0 then
       -- Color chips alone keep every icon that has their colors.

@@ -101,6 +101,7 @@ IconicData = {
 356	Fishing	136235
 393	Skinning	136235
 ]=],
+  twins = {[348273]=342913},
   icons = {
     id = {
 132089,
@@ -19015,7 +19016,7 @@ nil,
 "  |  |  |  | helmet |  ",
 "  |  |  |  | pant mail |  ",
 "  |  |  |  | shoulder |  ",
-"  |  |  |  | boss festergut rotface |  ",
+"  |  |  |  | boss festergut rotface festergutrotface |  ",
 "  |  |  |  | boss forgemaster |  ",
 "  |  |  |  | boss kickand trick |  ",
 "  |  |  |  | boss lady deathwhisper |  ",
